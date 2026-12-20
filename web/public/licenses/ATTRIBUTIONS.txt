@@ -1,0 +1,10 @@
+React 19.3.1, React DOM 19.3.1 and scheduler 0.28.0
+Copyright (c) Meta Platforms, Inc. and affiliates.
+MIT — react-family-MIT.txt
+
+PDF.js (pdfjs-dist 6.5.438), including the viewer assets and worker
+Copyright 2024 Mozilla Foundation (as stated in the distributed JS and worker)
+Apache-2.0 — pdfjs-Apache-2.0.txt
+
+PDF.js qcms bridge and qcms
+MIT — pdfjs-qcms-MIT.txt and qcms-MIT.txt

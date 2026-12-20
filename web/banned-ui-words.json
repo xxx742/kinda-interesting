@@ -1,0 +1,26 @@
+{
+  "words": [
+    {"word":"C2","pattern":"\\bC2\\b","reason":"内部研究批次编号。"},
+    {"word":"C3","pattern":"\\bC3\\b","reason":"内部研究批次编号。"},
+    {"word":"M04","pattern":"\\bM04\\b","reason":"内部问题编号，界面使用问题名称。"},
+    {"word":"Q5","pattern":"\\bQ5\\b","reason":"内部研究问题编号。"},
+    {"word":"实验","pattern":"\\b(?:C2|C3|M04|Q5)\\s*实验","reason":"界面不展示带工程编号的实验标签。"},
+    {"word":"Deep Dive","pattern":"\\bDeep\\s+Dive\\b","reason":"阅读页使用「读透」。"},
+    {"word":"Research Focus","pattern":"\\bResearch\\s+Focus\\b","reason":"用户界面不使用旧产品术语。"},
+    {"word":"Frameworks","pattern":"\\bFrameworks\\b","reason":"用户界面不使用旧页签名称。"},
+    {"word":"Saved","pattern":"\\bSaved\\b","reason":"用户界面使用收藏或相应中文状态。"},
+    {"word":"Update","pattern":"^Update\\b","reason":"操作与标题使用「更新今日」。"},
+    {"word":"Connections","pattern":"\\bConnections\\b","reason":"旧导航名称已退役。"},
+    {"word":"已核验","pattern":"已核验","reason":"D1 后不在界面展示此证据状态。"},
+    {"word":"想深","pattern":"想深","reason":"D1 后不在界面使用此名称。"},
+    {"word":"不代表你的判断","pattern":"不代表你的判断","reason":"D1 后由简短状态标记表达来源。"},
+    {"word":"不表示事实验证","pattern":"不表示事实验证","reason":"D1 后由简短状态标记表达来源。"}
+  ],
+  "exceptions": [
+    {"word":"已核验","text":"已核验","surface":"source","file":"src/question-panorama.js","reason":"VERIFIED 当前只有导入声明，界面无引用。构建物和浏览器仍禁止此词。"},
+    {"word":"想深","text":"放在一起想深（约 6 万 Token，约 1–2 分钟）","surface":"source","file":"src/youdianyisi.js","reason":"DEEP_BUTTON 当前只有导入声明，界面无引用。构建物和浏览器仍禁止此词。"},
+    {"word":"想深","text":"值得留意，值得想深。","surface":"source","file":"src/workspace-shell.jsx","reason":"品牌口号，用户 12-15 要求恢复；其他地方仍禁止。"},
+    {"word":"想深","text":"值得留意，值得想深。","surface":"dist","reason":"品牌口号（构建物）。"},
+    {"word":"想深","text":"值得留意，值得想深。","surface":"browser","reason":"品牌口号（浏览器）。"}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "explicit-phrase-example",
+  "rules": [
+    {
+      "priority": "READ",
+      "phrases": ["demonstrated user value", "controlled trial"],
+      "reason": "An explicitly configured phrase matched the captured text."
+    }
+  ]
+}

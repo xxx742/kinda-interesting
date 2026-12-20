@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "wechat-synthetic-001",
+  "kind": "article",
+  "title": "SYNTHETIC 示例文章：成本与结构",
+  "source": {
+    "system": "WeChatRSS",
+    "name": "SYNTHETIC 示例来源",
+    "url": "https://example.com/synthetic-001",
+    "published_at": "2026-01-01T08:00:00+00:00",
+    "captured_at": "2026-01-01T08:05:00+00:00",
+    "record_id": "synthetic-wechat-001"
+  },
+  "access": {
+    "status": "partial",
+    "reason": "SYNTHETIC valid RSS text"
+  },
+  "content": {
+    "text": "这是一段用于测试的合成示例文本，讨论组织分工与激励机制的常见权衡。第一段说明背景与约束。第二段给出一个可验证的假设与对照条件。",
+    "sha256": "aae24d87076d8538144b68881efdcc7afab8e9f50bc598e986d791f5122d462b"
+  },
+  "evidence": [
+    {
+      "id": "p0",
+      "kind": "text",
+      "content_sha256": "aae24d87076d8538144b68881efdcc7afab8e9f50bc598e986d791f5122d462b",
+      "locator": {
+        "start": 0,
+        "end": 63
+      }
+    }
+  ],
+  "recommendation": {
+    "priority": "CANNOT_ASSESS",
+    "reasons": [],
+    "evidence_ids": [],
+    "method": "SYNTHETIC"
+  },
+  "processing": {
+    "status": "pending",
+    "is_fixture": false,
+    "limitations": [
+      "SYNTHETIC TEST ONLY; not accepted evidence"
+    ]
+  }
+}

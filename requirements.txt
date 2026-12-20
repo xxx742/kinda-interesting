@@ -1,0 +1,11 @@
+# 核心服务端与 Update 路径所需的第三方 Python 依赖（按 python3.13 环境固定版本）
+certifi==2025.11.12
+defusedxml==0.7.1
+jsonschema==4.23.0
+Pillow==11.1.0
+
+# 以下为可选功能依赖（不包含在必装清单中）：
+# - 播客本地转录 (ASR): mlx-whisper 或 openai-whisper；说话人分离: sherpa-onnx、numpy
+# - PDF 导入与解析: 系统工具 Poppler（brew install poppler，提供 pdftotext / pdftohtml / pdftoppm）
+# - 微信公众号抓取: we-mp-rss 与 requests
+# - 运行完整测试套件: pytest

@@ -1,0 +1,49 @@
+/* 12-17 (user approved two demo rounds): Reader layout. :root keeps the specificity the demo class had. */
+
+/* 速览: 为何推荐 and 有意思在哪 are the same height; the shorter box keeps the blank space inside it. */
+:root .rv-primary .reading-overview > .rv-row2 { align-items:stretch; }
+:root .rv-row2 > * { display:flex; flex-direction:column; }
+:root .rv-row2 > * > .vz-doc { flex:1 1 auto; }
+
+/* 读透 · 解法: one wide card per row. Left: the move, when it applies, basis chips, 完整卡片. Right: 先判断 with 是 / 否 side by side.
+   The position bar and the opened full card run across the whole width. */
+:root .rv-sols { grid-template-columns:minmax(0,1fr); gap:16px; }
+:root .rv-sol { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); column-gap:28px; align-items:start; padding:16px 20px 14px; }
+:root .rv-sol > * { grid-column:1; }
+:root .rv-sol > .rv-fork { grid-column:2; grid-row:1 / span 4; margin-bottom:0; }
+:root .rv-sol > .rv-nbar, :root .rv-sol > .rv-sol-full { grid-column:1 / -1; }
+:root .rv-sol > .vz-link { justify-self:start; }
+:root .rv-sol .rv-fq { padding:10px 14px; }
+:root .rv-sol .rv-fb p { padding:10px 14px; }
+
+/* demo 2 (12-17 user): each 解法 card's position bar sits in the right rail beside the card, like 论证; the in-card bar is hidden. */
+:root .rv-primary .rv-sec > .rv-sols { max-width:none; }
+:root .rv-primary .rv-solrow { display:grid; grid-template-columns:minmax(0,var(--rv-main)) var(--rv-side); column-gap:var(--rv-gap); align-items:start; }
+:root .rv-primary .rv-solrow > .rv-sol { grid-column:1; }
+:root .rv-primary .rv-solrow > .rv-solside { display:block; grid-column:2; padding-top:22px; }
+:root .rv-primary .rv-solside svg { width:100%; height:10px; }
+:root .rv-primary .rv-sol > .rv-nbar { display:none; }
+/* 先判断 and 是/否 sit tight: the fork only takes its content's height. */
+:root .rv-sol > .rv-fork { align-self:start; }
+:root .rv-primary .rv-sol .rv-fork > .rv-fq { padding:8px 14px; margin:0; }  /* a general p rule added an 18px gap under 先判断 */
+:root .rv-sol .rv-fb p { padding:8px 14px; }
+
+/* demo 2: 问题 — cards in one row are the same height and their bars sit on the bottom edge. */
+:root .rv-nodes { align-items:stretch; }
+:root .rv-node { display:flex; flex-direction:column; }
+:root .rv-node > .rv-nbar { margin-top:auto; padding-top:10px; }
+/* lower cards: 完整卡片 sits on the same line as the 论证 chips (right end). */
+:root .rv-sol > h4 { grid-row:1; }
+:root .rv-sol > .rv-w { grid-row:2; }
+:root .rv-sol > .rv-chips { grid-row:3; margin-bottom:0; }
+:root .rv-sol > .vz-link { grid-row:3; justify-self:end; align-self:center; }
+:root .rv-sol > .rv-fork { grid-row:1 / span 3; }
+
+/* Book chapters keep their two-column 解法 cards (book-page.css): the wide card and the rail bar above are for articles and episodes. */
+:root .bk-read .rv-sols .rv-solrow { display:contents; }
+:root .bk-read .rv-sols .rv-solside { display:none; }
+:root .bk-read .rv-sols .rv-sol { display:block; padding:14px 16px 12px; }
+:root .bk-read .rv-sols .rv-sol > .rv-nbar { display:grid; }
+:root .bk-read .rv-sols .rv-sol > .rv-fork { margin-bottom:8px; }
+:root .bk-read .rv-sols .rv-sol > .rv-chips { margin-bottom:8px; }
+:root .bk-read .rv-primary .rv-sec > .rv-sols, :root .rv-primary .bk-read .rv-sec > .rv-sols { max-width:var(--rv-main); }

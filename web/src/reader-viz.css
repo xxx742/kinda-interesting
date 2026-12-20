@@ -1,0 +1,421 @@
+/* 有点意思 v2 · batch C: article Reader (tab dots, 速览 track + blocks, 原文 layers + minimap, 读透 three parts).
+   Uses the shared layer in viz.css: four sizes (24 / 18 serif, 15 body, 12 caption), colour = layer (accent = 网, dd = 论证, warm = 解法). */
+
+/* ---- v2.4 · dot row on the right of the tab bar ---- */
+.reader-tabs { align-items:center; }
+.reading-tabs .rv-dots { margin-left:auto; align-content:center; padding:0 4px 0 8px; }
+
+/* ---- v5 · position track ---- */
+.rv-where { margin:0 0 18px; padding:12px 16px 12px; background:var(--accent-soft); border-color:color-mix(in srgb,var(--accent) 30%,var(--line)); }
+.rv-where-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(150px,auto); gap:6px 28px; align-items:center; }
+.rv-where svg { display:block; width:100%; height:auto; }
+.rv-where .c { fill:color-mix(in srgb,var(--text) 14%,var(--accent-soft)); }
+.rv-where .pin { fill:var(--accent); }
+.rv-where .ax { font:400 12px var(--ui-face); fill:var(--faint); }
+.rv-pin { cursor:pointer; outline:none; }
+.rv-pin polyline { fill:none; stroke:var(--accent); stroke-width:1.2; }
+.rv-pin circle { fill:var(--surface); stroke:var(--accent); stroke-width:1.6; }
+.rv-pin text { font:700 12px var(--ui-face); fill:var(--accent); }
+.rv-pin.is-in circle { fill:var(--accent); }
+.rv-pin.is-wait circle { stroke-dasharray:3 2; }
+.rv-pin.is-in text { fill:var(--surface); }
+.rv-pin:focus-visible circle { stroke-width:3; }
+.rv-where-list { list-style:none; margin:0; padding:0; display:grid; gap:6px; font:var(--vz-body); }
+.rv-where-list li { display:flex; gap:10px; align-items:baseline; }
+.rv-where-list b { min-width:12px; }
+.rv-where-list li > span:not(.vz-tag) { color:var(--muted); }
+/* 12-19 (user): a point hung in the net reads at the same size as 「在池里」 rows: plain text, no small tag chrome. */
+.rv-where-list li > .vz-tag-position { font:inherit; color:var(--text); background:none; border:0; padding:0; border-radius:0; letter-spacing:normal; }
+
+/* ---- v5 · 有意思在哪 / 为何推荐 as one document block ---- */
+.rv-points, .rv-why { margin:24px 0; }
+.rv-points .vz-doc-label, .rv-why .vz-doc-label { font:600 var(--fs-15)/var(--lh-22) var(--ui-face); }
+.rv-pl { display:inline-flex; align-items:center; gap:8px; }
+.rv-pn { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; border:1.5px solid var(--accent); color:var(--accent); font:700 12px/1 var(--ui-face); flex:none; }
+.rv-point p { margin:0; }
+.rv-pt { font:600 var(--fs-15)/var(--lh-27) var(--ui-face); color:var(--text); }
+.rv-basis { margin-top:4px!important; font:var(--vz-body); color:var(--muted); }
+.rv-basis span { font:var(--vz-caption); color:var(--faint); margin-right:8px; }
+.rv-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+/* 12-11 (user): 在原文中定位 never breaks inside; when the 挂在「…」 chip leaves no room it moves whole to the next line, right-aligned. */
+.rv-meta { flex-wrap:wrap; row-gap:6px; }
+.rv-meta > .rv-locate { white-space:nowrap; flex-shrink:0; margin-left:auto; }
+.reader-document .rv-points .vz-doc > header h3, .reader-document .rv-why .vz-doc > header h3 { font:var(--vz-heading); }
+.rv-why .vz-doc-value ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.rv-why .vz-doc-value li > b { font:600 var(--fs-15)/var(--lh-27) var(--ui-face); }
+.rv-why .vz-doc-value li > span { display:block; color:var(--muted); font:var(--vz-body); }
+.rv-why-facts { color:var(--muted); font:var(--vz-caption); margin:10px 0 0; }
+
+/* ---- v6 · 原文 layers ---- */
+.reader-primary:has(.rv-orig) { max-width:none; }
+.rv-layers { display:flex; flex-wrap:wrap; align-items:center; gap:8px 8px; padding:0 0 12px; margin:0 0 14px; border-bottom:1px solid var(--line); }
+.rv-sep { width:6px; }
+.rv-hint { margin-left:auto; }
+.editorial-app .rv-chip { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); padding:3px 12px; min-height:0; font:var(--fs-13)/var(--lh-22) var(--ui-face); cursor:pointer; }
+.editorial-app .rv-chip.on { color:var(--text); border-color:var(--text); }
+.editorial-app .rv-chip:disabled { opacity:.45; cursor:default; }
+.rv-chip i { width:9px; height:9px; border-radius:2px; background:var(--line); }
+.rv-chip.is-net i { background:var(--accent); } .rv-chip.is-dd i { background:var(--dd); } .rv-chip.is-sol i { background:var(--warm); }
+.rv-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,300px) 24px; column-gap:22px; align-items:start; }
+.rv-text { min-width:0; }
+.rv-col { position:relative; min-width:0; align-self:stretch; }
+.rv-mini { position:sticky; top:8px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.rv-mini .vz-caption { writing-mode:vertical-rl; letter-spacing:.1em; color:var(--faint); }
+.rv-note { position:absolute; left:0; right:0; margin:0; padding:8px 12px 9px; border-left:3px solid var(--accent); border-radius:0 4px 4px 0; background:var(--accent-soft); font:var(--vz-caption); }
+.rv-note small { display:block; font:600 var(--fs-12)/var(--lh-18) var(--ui-face); color:var(--accent); margin-bottom:2px; }
+.rv-note p { margin:0; font:var(--fs-13)/var(--lh-22) var(--ui-face); color:var(--text); }
+.rv-note h5 { margin:0 0 3px; font:600 var(--fs-13)/var(--lh-22) var(--editorial-face); }
+.rv-note.is-dd { border-left-color:var(--dd); background:var(--dd-soft); } .rv-note.is-dd small { color:var(--dd); }
+.rv-note.is-dd.is-open { border:1px solid var(--dd); border-left-width:3px; border-radius:4px; }
+.rv-note.is-sol { border-left-color:var(--warm); background:var(--warm-soft); } .rv-note.is-sol small { color:var(--warm); }
+.rv-note.is-sol p { color:var(--muted); }
+/* 12-08 r3 · 点 notes: same note shape, paper background + accent frame so they read apart from the filled 网 notes */
+.rv-note.is-pt { background:var(--surface); border:1px solid var(--accent); border-left-width:3px; border-radius:4px; }
+.rv-note.is-pt small b { font-weight:700; }
+.rv-note.is-pt .rv-pt-text.is-clamp { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.rv-note.is-pt .rv-pt-state { margin-top:4px; color:var(--muted); font:var(--vz-caption); display:flex; flex-wrap:wrap; gap:0 10px; align-items:baseline; }
+.rv-note.is-pt .rv-pt-state .rv-more { margin:0 0 0 auto; }
+.rv-chip.is-pt i { background:var(--surface); border:2px solid var(--accent); border-radius:50%; width:10px; height:10px; box-sizing:border-box; }
+.rv-note.rv-hit { animation:rv-hit 2.6s ease-out; }
+@keyframes rv-hit { 0%,55% { box-shadow:0 0 0 3px var(--accent); } 100% { box-shadow:0 0 0 0 transparent; } }
+.rv-note.is-dd.rv-hit { animation-name:rv-hit-dd; }
+@keyframes rv-hit-dd { 0%,55% { box-shadow:0 0 0 3px var(--dd); } 100% { box-shadow:0 0 0 0 transparent; } }
+.rv-basis-line { margin-top:6px!important; color:var(--dd)!important; font:var(--vz-caption)!important; }
+.editorial-app .rv-more { border:0; background:transparent; padding:0; min-height:0; margin-top:3px; color:var(--muted); font:var(--vz-caption); cursor:pointer; }
+.editorial-app .rv-more:hover { color:var(--text); }
+.rv-orig [data-rv-hide] { display:none!important; }
+.rv-orig [data-rv-gap]::before { content:'⋯ ' attr(data-rv-gap) ' 段没有旁注，原文里省略 ⋯'; display:block; margin:0 0 14px; padding:6px 0; text-align:center; border:1px dashed var(--line); border-radius:4px; font:var(--vz-caption); color:var(--faint); }
+.rv-orig [data-rv-evidence] { border-left:3px solid var(--dd); padding-left:12px; margin-left:-15px; }
+/* 12-09: the paragraphs right before / after what the open 主线 note cites (podcast v5): a light line, not a citation */
+.rv-orig [data-rv-context]:not([data-rv-evidence]) { border-left:3px solid var(--line); padding-left:12px; margin-left:-15px; }
+.rv-orig .source-body p.net-para { margin-right:0; padding:0; background:none; }
+.rv-orig .net-para-note { display:none; }
+.rv-orig .net-quote { background:var(--mark); }
+.rv-net-off .net-quote { background:none; }
+::highlight(rv-sol) { background-color:var(--mark); color:inherit; }
+
+/* ---- v7 · 读透 ---- */
+.rv-dutou { display:block; }
+.rv-kicker { display:block; font:var(--vz-caption); color:var(--muted); margin:0 0 8px; }
+.rv-thesis { font:var(--vz-title)!important; margin:0 0 10px!important; }
+.rv-lead { font:var(--fs-16)/var(--lh-28) var(--editorial-face); margin:0 0 6px; }
+.rv-sec { margin-top:34px; }
+.rv-sec-h { display:flex; align-items:center; gap:10px; margin:0 0 10px!important; font:var(--vz-heading)!important; }
+.rv-sec-h small { font:var(--vz-caption); color:var(--muted); font-weight:400; }
+.rv-sn { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; border:1.5px solid var(--faint); font:700 13px/1 var(--ui-face); flex:none; }
+.rv-sn.is-dd { color:var(--dd); border-color:var(--dd); } .rv-sn.is-net { color:var(--accent); border-color:var(--accent); } .rv-sn.is-sol { color:var(--warm); border-color:var(--warm); }
+.rv-allbar { display:grid; justify-items:end; gap:3px; margin:0 0 8px; }
+.rv-allbar .sw, .rv-where .sw { display:inline-block; width:9px; height:9px; border-radius:2px; margin:0 3px 0 8px; vertical-align:-1px; background:var(--line); }
+.rv-sec-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:8px 24px; margin:0 0 10px; }
+.rv-sec-top > .rv-sec-h { margin:0!important; }
+.rv-sec-top > .rv-allbar { margin:0; padding-bottom:3px; }
+.rv-allbar .vz-caption { white-space:nowrap; }
+.rv-allbar .sw.is-lt { background:color-mix(in srgb,var(--dd) 48%,var(--surface)); }
+.vz-track .lt { fill:color-mix(in srgb,var(--dd) 48%,var(--surface)); }
+.rv-nbar { display:grid; gap:3px; margin:10px 0 2px; }
+.rv-nbar svg { width:100%; height:8px; }
+.rv-nbar svg .c { fill:color-mix(in srgb,var(--text) 12%,var(--surface)); }
+.rv-allbar .sw.is-dd { background:var(--dd); } .rv-allbar .sw.is-net { background:var(--accent); } .rv-allbar .sw.is-sol { background:var(--warm); }
+.rv-allbar svg, .rv-ct svg { width:100%; max-width:300px; height:10px; }
+.rv-chain { display:grid; }
+.rv-cn { display:grid; grid-template-columns:30px minmax(0,1fr) minmax(180px,300px); gap:14px; padding:14px 10px; border-top:1px solid var(--line); border-radius:6px; }
+.rv-cn.on { background:var(--dd-soft); border-top-color:transparent; }
+.rv-no { font:700 13px/1.9 var(--ui-face); color:var(--dd); }
+.rv-cb h4 { margin:0 0 6px; font:600 var(--fs-16)/var(--lh-25) var(--editorial-face); }
+.rv-cb p { margin:0 0 8px; font:var(--vz-body); color:var(--text); }
+.rv-cb p.rv-full { margin-bottom:12px; }
+.rv-tk { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; font:var(--vz-caption); color:var(--muted); }
+.rv-ct { display:grid; align-content:start; justify-items:end; gap:3px; padding-top:4px; }
+.rv-allbar svg .c, .rv-ct svg .c { fill:color-mix(in srgb,var(--text) 14%,var(--surface)); }
+.rv-cn.on .rv-ct svg .c { fill:color-mix(in srgb,var(--text) 18%,var(--dd-soft)); }
+.rv-bdry { display:grid; grid-template-columns:48px minmax(0,1fr); gap:10px; margin-top:16px; padding:12px 14px; background:var(--surface-soft); border:1px solid var(--line); border-radius:8px; }
+.rv-bdry > span { font:600 var(--fs-12)/var(--lh-22) var(--ui-face); color:var(--muted); }
+.rv-bdry p { margin:0; font:var(--vz-body); }
+.rv-tree { display:grid; gap:6px; }
+.rv-lev { display:grid; grid-template-columns:48px minmax(0,1fr); gap:10px; align-items:start; }
+.rv-lab { font:var(--vz-caption); color:var(--muted); padding-top:12px; }
+.rv-nodes { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+.rv-node { border:1px solid var(--line); border-radius:8px; padding:12px 14px; background:var(--surface); min-width:0; }
+.rv-node p { margin:0; }
+.rv-ep-node { display:flex; flex-direction:column; } /* 12-20: cards in one row share a height; the bar and 完整回答 sit on the bottom edge */
+.rv-ep-node > .vz-link { align-self:flex-start; }
+.rv-ep-node > .rv-nbar { margin-top:auto; padding-top:8px; }
+.rv-ep-node:not(:has(> .rv-nbar)) > .vz-link { margin-top:auto; }
+.rv-q { font:600 var(--fs-15)/var(--lh-25) var(--ui-face); }
+.rv-a { margin-top:4px!important; font:var(--vz-body); color:var(--muted); }
+.rv-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center; }
+.editorial-app .rv-nettag { border:0; background:transparent; padding:0; min-height:0; cursor:pointer; }
+.rv-qhead { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px; min-height:0; }
+.rv-qhead:empty { display:none; }
+.rv-ep-node .rv-alt { margin-top:6px!important; font:var(--vz-body); color:var(--muted); }
+.rv-ep-node .rv-alt b { font:600 var(--fs-12)/var(--lh-18) var(--ui-face); color:var(--text); margin-right:8px; }
+.rv-ep-node .rv-a-full { margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); font:var(--vz-body); }
+.rv-ep-node .rv-a-full p { margin:0 0 6px; }
+.rv-ep-node .rv-a-full blockquote { margin:4px 0 6px; padding-left:10px; border-left:2px solid var(--line); color:var(--muted); }
+.rv-ep-node > .vz-link { margin-top:8px; }
+.rv-conn { height:14px; margin-left:68px; border-left:2px solid var(--line); width:0; }
+.rv-me { background:var(--ink-green); color:var(--surface); border-radius:8px; padding:12px 16px; text-align:center; font:600 var(--fs-15)/var(--lh-25) var(--editorial-face); }
+.rv-solrow { display:contents; }
+.rv-solside { display:none; }
+.rv-sols { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; align-items:start; }
+.rv-sol { border:1px solid var(--line); border-top:3px solid var(--warm); border-radius:8px; padding:14px 16px 12px; background:var(--surface); }
+.rv-sol h4 { margin:0 0 6px; font:600 var(--fs-16)/var(--lh-25) var(--editorial-face); }
+.rv-w { margin:0 0 8px; font:var(--vz-body); color:var(--muted); }
+.rv-w span { font:var(--vz-caption); color:var(--faint); margin-right:8px; }
+.rv-fork { border:1.5px solid var(--warm); border-radius:6px; background:var(--surface); margin-bottom:8px; overflow:hidden; }
+.rv-fq { margin:0; padding:7px 10px; font:var(--vz-body); }
+.rv-fb { display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid var(--line); }
+.rv-fb p { margin:0; padding:7px 10px; font:var(--fs-13)/var(--lh-22) var(--ui-face); color:var(--muted); }
+.rv-fb p + p { border-left:1px solid var(--line); }
+.rv-fb b { color:var(--warm); margin-right:6px; }
+.rv-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.editorial-app .rv-basis-chip { cursor:pointer; background:transparent; min-height:0; }
+.editorial-app .rv-basis-chip:hover { color:var(--dd); border-color:var(--dd); }
+.rv-sol-full { margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); font:var(--vz-body); }
+.rv-sol-full p, .rv-sol-full ul, .rv-sol-full ol { margin:0 0 8px; }
+.rv-sol-full b { display:block; font:600 var(--fs-12)/var(--lh-18) var(--ui-face); color:var(--warm); margin-top:6px; }
+.rv-sol-full blockquote { margin:4px 0 8px; padding-left:10px; border-left:2px solid var(--line); color:var(--muted); }
+.rv-none { color:var(--muted); font:var(--vz-body); }
+.rv-legacy { margin-top:30px; }
+
+/* the reader-document serif must not leak into the document blocks: label and value are the 15px sans of the shared layer */
+.reader-document .rv-points .vz-doc-value p, .reader-document .rv-why .vz-doc-value p, .reader-document .rv-why .vz-doc-value li { font:var(--vz-body); margin:0; }
+.reader-document .rv-points .vz-doc-value .rv-pt, .reader-document .rv-why .vz-doc-value li > b { font:600 var(--fs-15)/var(--lh-27) var(--ui-face); color:var(--text); }
+.reader-document .rv-points .vz-doc-value .rv-basis { color:var(--muted); margin-top:4px; }
+.reader-document .rv-points .vz-doc-value .rv-basis span { font:var(--vz-caption); }
+.reader-document .rv-why .vz-doc-value li > span { display:block; color:var(--muted); }
+.reader-document p.rv-why-facts { font:var(--vz-caption); color:var(--muted); margin:10px 0 0; }
+.reader-document .rv-why .vz-doc-value p + p { margin-top:4px; }
+
+/* 12-06 r4 · 为何推荐: values in the same ink as 有意思在哪; each 推进或挑战的问题 item is plain text (bold question, normal justification) with its link on its own line, right-aligned */
+.reader-document .rv-why .vz-doc-value p, .reader-document .rv-why .vz-doc-value li > span { color:var(--text); }
+.reader-document .rv-why .vz-doc-value p.rv-why-facts { font:var(--vz-caption); color:var(--muted); margin:6px 0 0; }
+.reader-document .rv-why .vz-doc-value li { border:0; background:none; padding:0; box-shadow:none; display:block; }
+.reader-document .rv-why .vz-doc-value li > b { display:block; margin-bottom:4px; }
+.reader-document .rv-why .vz-doc-value li > b .focus-link-text { font:inherit; color:var(--text); }
+.rv-why .vz-doc-value .rv-go { display:block; text-align:right; margin-top:4px; }
+.rv-why .rv-go .vz-link { white-space:nowrap; flex-shrink:0; }
+
+/* ---- batch D · fix-up: Reader without the right-hand 本页阅读 column (the content takes the full width) ---- */
+.reader-body-layout:not(.has-sections) .reading-scroll { grid-column:1 / -1; }
+.rv-sec-first { margin-top:20px; }
+
+/* ---- v9 · episode timeline ---- */
+.rv-tl { margin:0 0 14px; padding:10px 16px 8px; }
+.rv-tl figcaption { display:flex; justify-content:space-between; gap:16px; font:var(--vz-caption); color:var(--muted); margin-bottom:4px; }
+.rv-tl svg { display:block; width:100%; height:auto; cursor:pointer; }
+.rv-tl .axis { fill:var(--line); } .rv-tl .tk { stroke:var(--faint); }
+.rv-tl .ax { font:400 12px var(--ui-face); fill:var(--faint); }
+.rv-tl .no { font:400 11px var(--ui-face); fill:var(--muted); }
+.rv-tl .bar { fill:var(--dd); opacity:.85; }
+.rv-tl .pt { fill:var(--text); opacity:.55; }
+.rv-tl .sol { fill:var(--warm); }
+.rv-tl .sw, .rv-strip .sw { display:inline-block; width:9px; height:9px; border-radius:2px; margin:0 4px 0 8px; vertical-align:-1px; background:var(--dd); }
+.rv-tl .sw.is-sol { background:var(--warm); border-radius:0; clip-path:polygon(50% 0,100% 100%,0 100%); }
+.rv-srclab { display:flex; align-items:center; gap:10px; margin:0 0 10px; }
+.rv-flash { animation:rv-flash 1.6s ease-out; }
+@keyframes rv-flash { from { background:var(--mark); } to { background:transparent; } }
+.rv-orig .transcript-paragraphs { padding:0; border:0; background:none; box-shadow:none; }
+.rv-orig .transcript-paragraph { display:grid; grid-template-columns:96px minmax(0,1fr); column-gap:14px; scroll-margin-top:16px; border-top:0; padding:8px 0; }
+.rv-orig .transcript-paragraph .transcript-meta { display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+.rv-orig .transcript-paragraph .transcript-time span { display:none; }
+.rv-orig .transcript-paragraph > p, .rv-orig .transcript-paragraph > .original-segments { grid-column:2; }
+
+/* ---- v8 · book chapter strip ---- */
+.rv-strip { margin:10px 0 6px; padding:8px 14px 6px; }
+.rv-strip figcaption { display:flex; justify-content:space-between; gap:16px; font:var(--vz-caption); color:var(--muted); margin-bottom:4px; }
+.rv-strip .sw.dot { background:var(--warm); border-radius:50%; }
+.rv-chs { display:flex; gap:3px; align-items:flex-end; }
+.editorial-app .rv-ch { display:flex; flex-direction:column; justify-content:flex-end; gap:2px; min-width:18px; padding:0; border:0; background:transparent; cursor:pointer; min-height:0; }
+.editorial-app .rv-ch:disabled { cursor:default; }
+.rv-chm { display:flex; gap:2px; justify-content:center; height:8px; }
+.rv-chm i { width:6px; height:6px; border-radius:50%; background:var(--warm); }
+.rv-chb { display:block; height:26px; border-radius:3px; background:color-mix(in srgb,var(--text) 14%,var(--surface)); border:1px solid transparent; }
+.rv-ch.is-read .rv-chb { background:var(--dd); }
+.rv-ch.is-front .rv-chb { background:transparent; border:1px dashed var(--faint); }
+.rv-ch.is-current .rv-chb { outline:2px solid var(--text); outline-offset:1px; }
+.rv-ch:hover .rv-chb { filter:brightness(.92); }
+.rv-chl { font:400 12px/16px var(--ui-face); color:var(--muted); text-align:center; }
+.rv-ch.is-current .rv-chl { color:var(--text); font-weight:600; }
+.rv-book-title { font-size:20px!important; line-height:30px!important; }
+.rv-orig .transcript-paragraph > p { max-width:none; }
+.rv-orig .transcript-paragraph .transcript-verify { font:var(--vz-caption); padding:0; min-height:0; border:0; background:transparent; color:var(--faint); text-align:left; white-space:nowrap; }
+.rv-orig .transcript-paragraph .transcript-time { font:var(--vz-caption); padding:0; min-height:0; border:0; background:transparent; color:var(--muted); }
+.rv-orig .transcript-paragraph[data-rv-evidence], .rv-orig .transcript-paragraph[data-rv-context] { padding-left:16px; margin-left:-16px; }
+
+/* ======================================================================================================================
+   12-06 round 2 · ⑧ one Reader grid for 速览 / 原文 / 读透 (and the podcast 转录 tab).
+   Text starts at the title's left edge (the cover's edge) and is 680px wide; the right column (300px) says where in the whole
+   text the passage is. Switching tabs does not move the text start. When the panel is narrower the right column gives way
+   first (never below 220px) and the text column takes what is left. Books keep their own layout.
+   ====================================================================================================================== */
+/* r3 (12-06): the whole reader block (header incl. tabs, primary, contextual) is one centred 1016px block (680 + 36 + 300); in a narrower pane it shrinks as before. */
+.reader-primary.rv-primary { --rv-main:680px; --rv-gap:36px; --rv-side:clamp(220px,calc(100% - 716px),300px); max-width:1016px; margin-inline:auto; position:relative; }
+.reader-primary.rv-primary + .reader-contextual { max-width:1016px; margin-inline:auto; }
+.reader-primary.rv-primary + .reader-contextual > * { max-width:680px; }
+.workspace-reader:has(.reader-primary.rv-primary) .reader-header-inner { max-width:1016px; margin-inline:auto; }
+
+/* 速览: text column + the position track and its numbered list stacked in the right column */
+.rv-primary .reading-overview { container:rvo / inline-size; display:grid; grid-template-columns:minmax(0,var(--rv-main)) var(--rv-side); column-gap:var(--rv-gap); align-items:start; }
+.rv-primary .reading-overview > .rv-main, .rv-primary .reading-overview > .rv-side { min-width:0; }
+/* no right card (an article without points): the lead and its actions take the whole block */
+.rv-primary .reading-overview > .rv-main.is-full { grid-column:1 / -1; }
+/* the position card renders nothing when no point has a located paragraph: then there is no right column at all */
+.rv-primary .reading-overview > .rv-side:empty { display:none; }
+.rv-primary .reading-overview:has(> .rv-side:empty) > .rv-main { grid-column:1 / -1; }
+/* row 2: 为何推荐 | 有意思在哪, equal halves, top-aligned. Only 有意思在哪 -> the whole block (12-08, was 680 with an empty right third); only 为何推荐 -> full width with its two rows side by side;
+   a block narrower than ~980px (measured by container, not viewport) stacks them. */
+.rv-primary .reading-overview > .rv-row2 { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:28px; align-items:start; margin-top:4px; }
+.rv-row2:empty { display:none!important; }
+/* 12-12 (user): with no 为何推荐 / 有意思在哪 cards below (e.g. a retracted source), the action row is the last thing; drop its
+   bottom margin so the gap to the 来源与处理记录 divider equals the cards case (the divider's own 32px). */
+.rv-primary .reading-overview:not(:has(> .rv-row2:not(:empty))) > .rv-main > .overview-actions:last-child { margin-bottom:0; }
+.rv-row2 > * { margin:0; min-width:0; }
+.rv-primary .reading-overview > .rv-row2:not(:has(> .rv-why)) { grid-template-columns:minmax(0,1fr); }
+.rv-primary .reading-overview > .rv-row2:has(> .rv-why):not(:has(> :not(.rv-why))) { grid-template-columns:minmax(0,1fr); }
+.rv-row2 .vz-doc-row { grid-template-columns:118px minmax(0,1fr); }
+.rv-row2 .rv-point .rv-pt { margin-bottom:4px; }
+@container rvo (max-width:979px) { .rv-primary .reading-overview > .rv-row2.rv-row2 { grid-template-columns:minmax(0,1fr); row-gap:24px; } }
+@container rvo (min-width:980px) {
+ .rv-primary .reading-overview > .rv-row2:has(> .rv-why):not(:has(> :not(.rv-why))) .vz-doc { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:28px; align-items:start; }
+ .rv-row2 .rv-why .vz-doc > header { grid-column:1 / -1; }
+ .rv-row2:not(:has(> :not(.rv-why))) .rv-why .vz-doc-row { display:block; border-top:0; padding-top:8px; }
+ .rv-row2:not(:has(> :not(.rv-why))) .rv-why .vz-doc-label { margin-bottom:8px; }
+ /* 12-19 (user): one row only (a fresh net has no questions to name) spans both columns instead of leaving the right one empty. */
+ .rv-row2:not(:has(> :not(.rv-why))) .rv-why .vz-doc > .vz-doc-row:only-of-type { grid-column:1 / -1; }
+}
+/* 来源事实 / 内容局限 in the 来源与处理记录 fold */
+.rv-facts .rv-fact { padding:6px 0 2px; }
+.rv-facts .rv-fact b { display:block; font:var(--vz-caption); color:var(--muted); }
+.rv-facts .rv-why-facts { margin:6px 0 0; }
+.rv-side .rv-where { margin:0; padding:14px 16px 14px; }
+.rv-side .rv-where figcaption { flex-direction:column; align-items:flex-start; gap:2px; margin-bottom:8px; }
+.rv-side .rv-where figcaption span:first-child { font:600 var(--fs-13)/var(--lh-22) var(--ui-face); color:var(--text); }
+.rv-side .rv-where-body { grid-template-columns:minmax(0,1fr); gap:12px; }
+.rv-side .rv-where-list { gap:8px; }
+
+/* 原文: text 680 | notes 300 | minimap at the far right. Without notes the text still stays 680 at the left. */
+.rv-primary .original-reader, .rv-primary .persistent-podcast-source { max-width:var(--rv-main); }
+.rv-primary .original-reader:has(.rv-orig) { max-width:none; }
+.rv-primary .original-reader > .rv-tl, .rv-primary .original-reader .rv-srclab { max-width:var(--rv-main); }
+.rv-primary .rv-layers { max-width:calc(100% - 42px); }
+.rv-primary .rv-body { grid-template-columns:minmax(0,var(--rv-main)) clamp(200px,calc(100% - 758px),300px) 24px; column-gap:18px; }
+.rv-primary .rv-col { margin-left:18px; }
+
+/* 读透: thesis and section text in the text column; each section's 全文 bar sits in its title row on the right (12-06: static, not sticky) */
+.rv-primary .rv-dutou > .rv-kicker, .rv-primary .rv-dutou > .rv-thesis, .rv-primary .rv-dutou > .rv-lead { max-width:var(--rv-main); }
+.rv-primary .rv-sec > :not(.rv-chainwrap) { max-width:var(--rv-main); }
+.rv-primary .rv-sec > .rv-sec-top { max-width:none; display:grid; grid-template-columns:minmax(0,var(--rv-main)) var(--rv-side); column-gap:var(--rv-gap); align-items:end; }
+.rv-primary .rv-sec > .rv-sec-top > .rv-allbar { grid-column:2; }
+.rv-primary .rv-chainwrap { display:block; }
+.rv-primary .rv-allbar { justify-items:stretch; margin:0; }
+.rv-primary .rv-allbar .vz-caption { white-space:nowrap; }
+.rv-primary .rv-chain { grid-column:1 / -1; grid-row:2; }
+.rv-primary .rv-cn { grid-template-columns:30px 14px minmax(0,calc(var(--rv-main) - 44px)) var(--rv-gap) var(--rv-side); column-gap:0; padding-left:0; padding-right:0; border-radius:0; }
+.rv-primary .rv-cn > .rv-no { grid-column:1; } .rv-primary .rv-cn > .rv-cb { grid-column:3; } .rv-primary .rv-cn > .rv-ct { grid-column:5; }
+.rv-primary .rv-cn.on { box-shadow:-10px 0 0 var(--dd-soft), 10px 0 0 var(--dd-soft); }
+.rv-primary .rv-ct { margin-left:0; justify-items:stretch; }
+.rv-primary .rv-ct svg { max-width:none; }
+.rv-primary .analysis-column > :not(.rv-dutou):not(:has(> .deep-start-panel)) { max-width:var(--rv-main); }
+
+/* ② 速览开头句: an AI 速览 (tags: AI 速览 · 依据上一版正文), an honest "还没有", or the publisher's own intro (原文) */
+.reading-overview .ov-tags { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 8px; }
+.reading-overview .ov-none { margin:0 0 4px; font:var(--vz-body); color:var(--muted); }
+.reading-overview .ov-none-why { margin:0 0 24px; font:var(--vz-body); color:var(--muted); }
+.reading-overview .source-preview.is-publisher { font:var(--vz-body); color:var(--text); white-space:pre-line; margin-bottom:24px; }
+
+/* r3: the 读透 start card spans the whole 1016 block (the podcast gate and the book card keep their own width) */
+.rv-primary .deep-start-panel.dv-start { max-width:none; }
+
+/* ③ ⑤ 读透 start card (研究问题 field, 开始读透, cost line) and the podcast three-step strip */
+.deep-start-panel.dv-start { max-width:var(--rv-main,680px); margin:6px 0 20px; padding:18px 20px 16px; background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+.deep-start-panel.dv-start h3 { margin:2px 0 8px; font:var(--vz-heading); }
+.dv-kicker { display:block; font:var(--vz-caption); color:var(--faint); }
+.deep-start-panel .dv-lead { margin:4px 0 10px; color:var(--muted); font:var(--vz-body); }
+.deep-start-panel .dv-cost, .deep-start-panel .dv-note { margin:8px 0 0; font:var(--vz-caption); color:var(--muted); }
+.deep-start-panel .dv-note { margin-top:10px; }
+.dv-start .deep-run-form { max-width:none; margin-top:6px; }
+.dv-qf { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; border:1px solid var(--line); border-radius:6px; padding:6px 10px; margin:2px 0 8px; background:var(--surface); }
+.dv-qf .ql { font:var(--vz-caption); color:var(--faint); flex:none; }
+.editorial-app .dv-qf .deep-question-input { flex:1 1 240px; width:auto; min-width:0; height:30px; border:0; background:transparent; padding:0; font:600 var(--fs-14)/var(--lh-22) var(--ui-face); }
+.editorial-app .dv-qf .deep-question-input::placeholder { font-weight:400; color:var(--muted); }
+.dv-qa { margin-left:auto; font:var(--vz-caption); color:var(--muted); }
+.dv-qa .vz-link { font:var(--vz-caption); }
+.dv-start .deep-run-row { margin-top:4px; }
+.dv-prog { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin:10px 0 8px; position:relative; }
+.dv-prog i { position:absolute; top:0; bottom:0; width:34%; background:var(--accent); border-radius:3px; animation:dv-slide 1.6s ease-in-out infinite alternate; }
+@keyframes dv-slide { from { left:0; } to { left:66%; } }
+.dv-prog.is-real i { left:0; animation:none; transition:width .8s ease; }
+@media (prefers-reduced-motion:reduce) { .dv-prog:not(.is-real) i { animation:none; left:0; width:100%; opacity:.55; } .dv-prog.is-real i { transition:none; } }
+.pc-steps { list-style:none; display:flex; gap:6px; max-width:none; margin:0 0 12px; padding:0; font:var(--vz-caption); }
+.rv-primary .analysis-column > .pc-steps.pc-steps.pc-steps { max-width:none; } /* 12-06: stepper spans the whole card, same width as the start card below */
+.pc-steps li { flex:1; border-top:3px solid var(--line); padding-top:4px; color:var(--faint); }
+.pc-steps li.done { border-color:var(--accent); color:var(--muted); }
+.pc-steps li.now { border-color:var(--accent); color:var(--text); font-weight:600; }
+
+/* ---- 转录 · 说话人 (12-07, built 1:1 from the approved prototype; values identical) ---- */
+.spk-legend { display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; margin:0 0 14px; font:var(--vz-caption); font-size:12.5px; color:var(--muted); }
+.spk-legend .spk-lead { color:var(--muted); }
+.spk-legend .spk-item { display:inline-flex; align-items:center; gap:6px; color:var(--text); }
+.spk-legend .spk-share { color:var(--muted); font-variant-numeric:tabular-nums; }
+.spk-legend .spk-tag { margin-left:2px; }
+.spk-dot { display:inline-block; width:8px; height:8px; border-radius:50%; flex:none; }
+.spk-turn { display:block; margin:0; }
+.spk-turn + .spk-turn { margin-top:12px; }
+.spk-body { display:block; }
+.spk-label { display:flex; align-items:center; gap:6px; margin:0 0 2px; font:400 12.5px/18px var(--ui-face); color:var(--muted); letter-spacing:.01em; }
+.spk-label.is-unsure { color:var(--faint,var(--muted)); opacity:.85; }
+.spk-dot.is-unsure { background:transparent; border:1px solid var(--muted); opacity:.7; box-sizing:border-box; }
+.spk-dot.spk-c0 { background:#3f7a64; } .spk-dot.spk-c1 { background:#a8742a; } .spk-dot.spk-c2 { background:#4f6f8d; } .spk-dot.spk-c3 { background:#8a5a7a; } .spk-dot.spk-c4 { background:#6f7a3a; }
+:root[data-theme=dark] .spk-dot.spk-c0 { background:#7fb59d; } :root[data-theme=dark] .spk-dot.spk-c1 { background:#d3a65f; } :root[data-theme=dark] .spk-dot.spk-c2 { background:#8fadc7; }
+:root[data-theme=dark] .spk-dot.spk-c3 { background:#b88aa8; } :root[data-theme=dark] .spk-dot.spk-c4 { background:#a7b36a; }
+
+/* 12-07 r6: podcast 读透 · the people speaking in a main line, and a point's speakers / exchange: one quiet line */
+.rv-who { display:block; margin:0 0 6px; font:var(--vz-caption); color:var(--muted); }
+.rv-point .rv-who { margin:4px 0 0; }
+
+/* ---- 12-08 · episode minutes track (速览 位置卡 and 转录 top) ---- */
+.rv-ep-where svg, .rv-ep-track svg { overflow:visible; }
+.ep-cell { fill:color-mix(in srgb,var(--text) 14%,var(--accent-soft)); }
+.ep-cell.spk-c0 { fill:#3f7a64; } .ep-cell.spk-c1 { fill:#a8742a; } .ep-cell.spk-c2 { fill:#4f6f8d; } .ep-cell.spk-c3 { fill:#8a5a7a; } .ep-cell.spk-c4 { fill:#6f7a3a; }
+:root[data-theme=dark] .ep-cell.spk-c0 { fill:#7fb59d; } :root[data-theme=dark] .ep-cell.spk-c1 { fill:#d3a65f; } :root[data-theme=dark] .ep-cell.spk-c2 { fill:#8fadc7; }
+:root[data-theme=dark] .ep-cell.spk-c3 { fill:#b88aa8; } :root[data-theme=dark] .ep-cell.spk-c4 { fill:#a7b36a; }
+.ep-cell[class*="spk-c"] { opacity:.6; } .ep-cell.is-pin { opacity:1; stroke:var(--text); stroke-width:.6; }
+.ep-span .ep-bar { fill:var(--dd); opacity:.85; } .ep-span .ep-hit { fill:transparent; } .ep-span text { font:600 10px var(--ui-face); fill:var(--dd); }
+.ep-span[role=button] { cursor:pointer; outline:none; } .ep-span[role=button]:hover .ep-bar, .ep-span[role=button]:focus-visible .ep-bar { opacity:1; }
+.ep-span[role=button]:focus-visible .ep-hit { stroke:var(--dd); stroke-width:1; }
+.rv-ep-where .ax, .rv-ep-track .ax { font:400 11px var(--ui-face); fill:var(--faint); }
+.ep-key { display:flex; flex-wrap:wrap; gap:2px 12px; margin:0; font:var(--vz-caption); color:var(--muted); }
+.ep-key > span { display:inline-flex; align-items:center; gap:5px; } .ep-key .ep-key-note { color:var(--faint); }
+.ep-fit { min-width:0; width:100%; }
+.rv-ep-track { margin:0 0 14px; padding:12px 16px 10px; }
+.rv-ep-track figcaption { display:flex; justify-content:space-between; gap:16px; font:var(--vz-caption); color:var(--muted); margin-bottom:4px; }
+.rv-ep-track .ep-key { margin-top:6px; }
+.rv-primary .original-reader > .rv-ep-track { max-width:var(--rv-main); }
+
+/* 12-08 · the whole-episode track spans the same width as the 旁注 row (text + notes; the minimap column stays free) */
+.rv-primary .original-reader:has(.rv-orig) > .rv-ep-track { max-width:calc(100% - 42px); }
+.rv-ep-track { padding:10px 16px 8px; }
+
+/* 12-08 · 回到顶部: one button for every Reader tab, bottom-right of the scroll area, left of the minimap column */
+.rv-to-top { grid-column:1; grid-row:1; align-self:end; justify-self:end; z-index:5; margin:0 64px 20px 0; position:relative; pointer-events:auto;
+ font:var(--vz-caption); font-size:12.5px; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:5px 14px; min-height:0; cursor:pointer; box-shadow:0 2px 8px color-mix(in srgb,var(--text) 14%,transparent); }
+.rv-to-top:hover { border-color:var(--text); }
+.rv-to-top:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+/* 12-11 W2 · NetOthers: 挂在「…」 · 还有 N 篇 ▾ and its fold (shared by 有意思在哪 and 这一篇在网里). Tokens only. */
+.editorial-app .no-seg { border:0; background:transparent; padding:0; min-height:0; margin:0; font:inherit; color:inherit; cursor:pointer; text-align:left; }
+.editorial-app .no-seg:hover { text-decoration:underline; }
+.editorial-app .no-seg:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.rv-meta:has(> .no-panel) { flex-wrap:wrap; }
+.no-panel { flex:0 0 100%; order:9; box-sizing:border-box; margin-top:8px; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--text); font-weight:400; text-align:left; }
+.no-panel .no-q { margin:0 0 6px; font:var(--vz-caption); color:var(--muted); }
+.no-panel .no-q b { font-weight:600; color:var(--text); }
+.no-row { display:grid; grid-template-columns:minmax(120px,200px) minmax(0,1fr); gap:12px; padding:7px 0; border-top:1px solid var(--line); font:var(--vz-caption); }
+.no-row .no-text { color:var(--text); }
+.editorial-app .no-title { all:unset; box-sizing:border-box; cursor:pointer; font-weight:600; color:var(--accent); }
+.editorial-app .no-title:hover { text-decoration:underline; }
+.editorial-app .no-title:focus-visible, .editorial-app .no-net:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.no-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:6px; font:var(--vz-caption); color:var(--muted); }
+.editorial-app .no-net { all:unset; box-sizing:border-box; cursor:pointer; margin-left:auto; font-weight:600; color:var(--accent); }
+.editorial-app .no-net:hover { text-decoration:underline; }

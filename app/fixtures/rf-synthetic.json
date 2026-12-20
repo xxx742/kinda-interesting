@@ -1,0 +1,42 @@
+{
+  "schema_version": "research-focus-v1",
+  "rf_version": "rf-synthetic",
+  "parent_version": null,
+  "version_status": "PILOT_BASELINE",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "provenance": "SYNTHETIC test fixture; not real owner data",
+  "directions": [
+    {"id": "D1", "name": "Synthetic Direction One", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"},
+    {"id": "D2", "name": "Synthetic Direction Two", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"},
+    {"id": "D3", "name": "Synthetic Direction Three", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"},
+    {"id": "D4", "name": "Synthetic Direction Four", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"}
+  ],
+  "questions": [
+    {"id": "Q2", "direction": "D1", "text": "Synthetic question Q2?", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"},
+    {"id": "Q3b", "direction": "D2", "text": "Synthetic question Q3b?", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"},
+    {"id": "Q1", "direction": "D1", "text": "Synthetic question Q1?", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"},
+    {"id": "QT1", "direction": "D2", "text": "Synthetic question QT1?", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"},
+    {"id": "QT2", "direction": "D2", "text": "Synthetic question QT2?", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"},
+    {"id": "Q4", "direction": "D3", "text": "Synthetic question Q4?", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"},
+    {"id": "Q6", "direction": "D4", "text": "Synthetic question Q6?", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"},
+    {"id": "Q7", "direction": "D4", "text": "Synthetic question Q7?", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"},
+    {"id": "Q8", "direction": "D4", "text": "Synthetic question Q8?", "status": "USER_CONFIRMED", "evidence": "SYNTHETIC"}
+  ],
+  "leads": [
+    {"id": "L1", "counts_toward": "D1", "text": "Synthetic lead L1", "status": "AI_INFERRED", "evidence": "SYNTHETIC"}
+  ],
+  "rules": {
+    "target_min": 6,
+    "target_max": 8,
+    "min_quality": 3,
+    "source_cap": 3,
+    "transcribe_first_max": 1,
+    "max_focus_rescues": 2,
+    "exploration_max": 2,
+    "direction_caps": {"D1": 2},
+    "max_per_question": 3,
+    "cap_exception_quality": 5,
+    "background_max": 2,
+    "top_n": 4
+  }
+}

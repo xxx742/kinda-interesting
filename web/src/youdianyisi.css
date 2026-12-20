@@ -1,0 +1,154 @@
+/* 有点意思 components: local styles only; sizes and leading come from the :root scale. */
+.yds-ai { display:inline-block; font:var(--type-label); letter-spacing:.04em; color:var(--accent); background:var(--accent-soft); border-radius:3px; padding:1px 6px; margin-left:8px; vertical-align:middle; font-weight:400; }
+.yds-import { display:inline-block; font:var(--type-label); color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:0 5px; margin-left:8px; }
+.yds-kind { font:var(--type-label); color:var(--warning); letter-spacing:.04em; }
+.yds-card-meta { display:flex; align-items:center; gap:6px; min-height:var(--lh-16); }
+.yds-card-meta .yds-import { margin-left:0; }
+.yds-basis { margin:6px 0 0; font:var(--type-support); color:var(--muted); }
+.yds-basis b { font:var(--type-section-label); color:var(--text); margin-right:8px; }
+.yds-quote { margin:10px 0 0; padding:2px 0 2px 12px; border-left:2px solid var(--line); font:var(--type-relation-text); color:var(--text); }
+.yds-quote small { display:block; font:var(--type-label); color:var(--muted); margin-bottom:2px; }
+.editorial-app .yds-source { all:unset; cursor:pointer; margin-top:10px; font:var(--type-control); color:var(--accent); }
+.editorial-app .yds-source:hover { text-decoration:underline; }
+.editorial-app .yds-source:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+.yds-band { flex:none; border-bottom:1px solid var(--line); background:var(--surface-soft); padding:10px var(--reader-gutter) 12px; max-height:34vh; overflow:auto; }
+.yds-band>header { display:flex; align-items:baseline; margin-bottom:6px; }
+.editorial-app .yds-band>header .yds-fold { all:unset; cursor:pointer; margin-left:auto; font:var(--type-note); color:var(--muted); }
+.editorial-app .yds-band>header .yds-fold:hover { color:var(--accent); text-decoration:underline; }
+.editorial-app .yds-band>header .yds-fold:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.yds-band>header h2 { margin:0; font:var(--type-title); }
+.yds-cards { display:grid; gap:20px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.yds-cards[data-count="1"] { grid-template-columns:minmax(0,720px); }
+.yds-cards[data-count="2"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.yds-card { display:flex; flex-direction:column; min-width:0; }
+.yds-card h3 { margin:2px 0 0; font:var(--type-statement); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.yds-card .yds-basis { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.yds-card .yds-quote { margin-top:6px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.editorial-app .yds-card .yds-source { text-align:left; margin-top:6px; }
+
+.yds-pickline { display:block; margin-top:6px; font:var(--type-note); color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.yds-pickline b { font:var(--type-section-label); color:var(--accent); margin-right:8px; }
+
+.yds-reader { margin:28px 0 8px; border-top:1px solid var(--line); padding-top:16px; }
+.yds-reader h3 { margin:0 0 8px; font:var(--type-title); }
+.yds-reader ul { list-style:none; margin:0; padding:0; display:grid; gap:20px; }
+.yds-point { margin:2px 0 0; font:var(--type-statement); }
+
+.yds-settings label.yds-toggle { display:flex; gap:8px; align-items:center; margin:6px 0; font:var(--type-support); }
+.yds-cap { display:flex; gap:12px; align-items:center; margin:8px 0; font:var(--type-support); }
+.yds-cap input { width:110px; margin-left:8px; font:var(--type-control); }
+.yds-spend { font:var(--type-note); color:var(--muted); }
+
+/* 问题 page: two independently scrolling columns */
+.yds-questions { flex:1; min-height:0; display:grid; grid-template-columns:minmax(280px,360px) minmax(0,1fr); overflow:hidden; }
+.yds-qlist { overflow:auto; border-right:1px solid var(--line); background:var(--collection-surface); padding:20px 18px 40px; }
+.yds-qlist h1 { margin:0 0 4px; font:var(--type-page-title); }
+.yds-qlist>p { margin:0 0 16px; font:var(--type-note); color:var(--muted); }
+.editorial-app .yds-qitem { all:unset; display:block; width:calc(100% - 28px); box-sizing:content-box; cursor:pointer; padding:12px 14px; border-radius:8px; margin-bottom:4px; }
+.editorial-app .yds-qitem:hover { background:var(--surface-raised); }
+.yds-qitem[aria-current=true] { background:var(--accent-soft); box-shadow:inset 3px 0 var(--accent); }
+.editorial-app .yds-qitem:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.editorial-app .yds-qitem strong { display:block; font:var(--type-card-title); }
+.editorial-app .yds-qitem small { display:block; margin-top:4px; font:var(--type-label); color:var(--muted); }
+.editorial-app .yds-qitem .yds-week { color:var(--accent); font-weight:600; }
+.yds-growing { margin-top:16px; }
+.yds-growing summary { font:var(--type-control); color:var(--muted); cursor:pointer; padding:6px 4px; }
+.yds-qdetail { overflow:auto; padding:28px var(--reader-gutter) 64px; }
+.yds-qdetail>div { max-width:var(--reading-measure); }
+.yds-qdetail h2 { margin:0; font:var(--type-reader-title); }
+.yds-sentence { margin:12px 0 0; font:var(--type-statement); }
+.yds-legend { margin:12px 0 0; font:var(--type-note); color:var(--muted); }
+.yds-domain { margin-top:26px; }
+.yds-domain>h3 { margin:0 0 8px; font:var(--type-section-label); color:var(--accent); letter-spacing:.06em; border-top:2px solid var(--accent); padding-top:8px; }
+.yds-member { padding:12px 0 14px; border-bottom:1px solid var(--line); }
+.yds-member:last-child { border-bottom:0; }
+.yds-member .yds-text { margin:0; font:var(--type-statement); }
+.yds-member .yds-cond { margin:4px 0 0; font:var(--type-support); color:var(--muted); }
+.yds-tags { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:4px; }
+.yds-grade { font:var(--type-label); border:1px solid var(--line); border-radius:3px; padding:0 6px; }
+.yds-grade[data-grade="作者证明"] { color:var(--accent); border-color:var(--accent); }
+.yds-new { font:var(--type-label); background:var(--accent); color:var(--surface); border-radius:3px; padding:0 6px; }
+.yds-role { font:var(--type-label); color:var(--warning); }
+.yds-deep { margin-top:44px; border-top:2px solid var(--accent); padding-top:14px; }
+.yds-deep>h3 { margin:0; font:var(--type-title); }
+.yds-deep h4 { margin:20px 0 6px; font:var(--type-section-label); color:var(--accent); }
+.yds-deep p.yds-sent { margin:0 0 10px; font:var(--type-relation-text); }
+.yds-srcs { display:inline; margin-left:6px; }
+.editorial-app .yds-srcs button { all:unset; cursor:pointer; font:400 var(--fs-12)/var(--lh-18) var(--ui-face); color:var(--accent); margin-right:8px; white-space:nowrap; }
+.editorial-app .yds-srcs button:hover { text-decoration:underline; }
+.editorial-app .yds-srcs button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.yds-srcs .yds-ctr { color:var(--warning); }
+.yds-deepmeta { margin-top:16px; font:var(--type-note); color:var(--muted); }
+.yds-run { margin-top:14px; font:var(--type-control); }
+.yds-run-note { margin-left:12px; font:var(--type-note); color:var(--muted); }
+.editorial-app .yds-link { all:unset; cursor:pointer; color:var(--accent); font:var(--type-note); text-decoration:underline; }
+.yds-empty { padding:64px 40px; max-width:520px; }
+.yds-empty h2 { margin:0 0 8px; font:var(--type-title); }
+.yds-empty p { margin:8px 0 0; font:var(--type-support); color:var(--muted); }
+/* the band is dense on purpose: it sits above the Reader */
+.yds-card h3 { font:500 var(--fs-17)/var(--lh-26) var(--editorial-face); }
+.yds-card .yds-basis { font:400 var(--fs-13)/var(--lh-20) var(--ui-face); }
+.yds-card .yds-quote { font:400 var(--fs-14)/var(--lh-22) var(--editorial-face); padding-block:0; }
+.yds-card .yds-quote small { display:inline; margin-right:8px; }
+.editorial-app .yds-card .yds-source { margin-top:4px; }
+.yds-band { max-height:38vh; }
+/* the Settings panel styles every label as a grid and every input as full width; this block opts out */
+.settings-panel .yds-settings label.yds-toggle { display:flex; gap:10px; align-items:center; margin:8px 0; font-size:var(--fs-14); line-height:var(--lh-20); }
+.settings-panel .yds-settings input[type=checkbox] { width:16px; min-height:0; height:16px; padding:0; margin:0; accent-color:var(--accent); }
+.settings-panel .yds-settings .yds-cap { display:flex; gap:14px; align-items:center; margin:10px 0; }
+.settings-panel .yds-settings .yds-cap button { min-height:34px; padding:4px 14px; }
+.settings-panel .yds-settings .yds-cap label { display:flex; gap:10px; align-items:center; margin:0; font:var(--type-support); }
+.settings-panel .yds-settings .yds-cap input { width:120px; min-height:34px; padding:4px 10px; margin:0; }
+
+/* W1 #8: a Recently Published entry with no 速览 shows only its title and this grey line */
+.collection-card .card-description.preview-none { color:var(--muted); font:var(--type-label); }
+/* 今日 top card (12-06 r4): the Daily Brief tabs + 「网今天长了什么」 in the 资料库 visual language (.vz-top / .vz-fig / .vz-seg). */
+.yds-today { margin-top:14px; }
+.yds-today .collection-tabs button { font-size:var(--fs-14); min-height:36px; }
+.yds-today .collection-tabs[aria-label="Daily Brief collections"] button[aria-selected=true] { background:var(--ink-green); color:var(--surface); box-shadow:none; }
+.yds-today .collection-tabs[aria-label="Daily Brief collections"] button[aria-selected=true] small { color:inherit; opacity:.8; }
+.yds-today .vz-fig figcaption { flex-wrap:nowrap; font-size:var(--fs-13); line-height:var(--lh-20); }
+.yds-today .vz-fig figcaption b { color:var(--text); font-weight:600; }
+.yds-today .yds-fold, .yds-today .yds-link { border:0; background:none; padding:0; min-height:0; box-shadow:none; border-radius:0; font:inherit; cursor:pointer; white-space:nowrap; flex-shrink:0; }
+.yds-today .yds-fold { color:var(--muted); }
+.yds-today .yds-fold:hover { color:var(--accent); }
+.yds-today .yds-link { color:var(--accent); text-decoration:underline; text-underline-offset:3px; font-size:var(--fs-13); }
+.yds-today .yds-link:hover { color:var(--text); }
+.yds-today .yds-fold:focus-visible, .yds-today .yds-link:focus-visible, .yds-today .yds-qrow:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.yds-today .vz-seg-zoom { width:100%; height:20px; }
+.yds-today .vz-seg-zoom button, .yds-today .vz-seg-zoom .yds-wait { font:600 var(--fs-11)/var(--lh-20) var(--ui-face)!important; white-space:nowrap; overflow:hidden; text-align:left; padding:0 0 0 5px!important; min-width:0!important; flex-basis:0; }
+.yds-today .vz-seg-zoom .yds-wait { display:block; font-style:normal; color:var(--muted); border-radius:3px; border:1px dashed var(--faint); background:transparent; }
+.yds-today .vz-seg-key button { font-size:var(--fs-12)!important; }
+.yds-fail-row { margin-top:6px; font:var(--type-meta); }
+.yds-today .yds-waitnote { margin:6px 0 0; font-size:var(--fs-12); line-height:var(--lh-18); color:var(--muted); }
+.yds-grow { border-top:1px solid var(--line); padding-top:8px; display:grid; gap:10px; min-width:0; }
+.yds-grow h4 { margin:0; font:600 var(--fs-12)/var(--lh-18) var(--ui-face); color:var(--muted); display:flex; justify-content:space-between; }
+.yds-grow .why { margin:0; font-size:var(--fs-12); line-height:var(--lh-18); color:var(--muted); }
+.yds-q { display:grid; gap:4px; min-width:0; }
+.yds-q .nm { font:600 var(--fs-16)/var(--lh-24) var(--editorial-face); color:var(--text); }
+.yds-q .qs { margin:0; font-size:var(--fs-13); line-height:var(--lh-20); color:var(--muted); }
+.yds-q .meta { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:var(--fs-12); color:var(--muted); }
+.yds-dots { display:inline-flex; gap:3px; margin-right:6px; vertical-align:-1px; }
+.yds-dots i { width:8px; height:8px; border-radius:50%; border:1.5px solid var(--accent); display:inline-block; box-sizing:border-box; }
+.yds-dots i.f { background:var(--accent); }
+.yds-pt-wrap { display:grid; gap:2px; min-width:0; }
+.yds-pt { margin:0; font-size:var(--fs-14); line-height:var(--lh-22); color:var(--text); }
+.yds-src { font-size:var(--fs-12); color:var(--muted); display:flex; gap:4px; min-width:0; }
+.yds-src .yds-link { font-size:var(--fs-12); flex-shrink:1; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.yds-today .yds-qrow { all:unset; box-sizing:border-box; display:flex; align-items:baseline; gap:8px; cursor:pointer; width:100%; color:var(--text); }
+.yds-qrow .yds-plus { font:600 var(--fs-12)/var(--lh-18) var(--ui-face); color:var(--muted); }
+.yds-qrow .yds-caret { margin-left:auto; font-size:var(--fs-12); color:var(--muted); }
+.yds-read { border-top:1px solid var(--line); padding-top:8px; font-size:var(--fs-12); color:var(--muted); min-width:0; }
+.yds-read .t { display:flex; justify-content:space-between; gap:10px; align-items:center; margin-top:4px; font-size:var(--fs-14); color:var(--text); }
+.yds-read .t>span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+
+
+.yds-who { margin:4px 0 0; font:var(--type-support); color:var(--muted); }
+
+/* 12-17: moving dots after an in-progress line (今日网正在长 / 正在更新). Respects reduced motion (dots stay lit). */
+.anim-dots { display:inline-block; margin-left:1px; letter-spacing:1px; }
+.anim-dots i { font-style:normal; animation:anim-dot 1.2s infinite ease-in-out; opacity:.2; }
+.anim-dots i:nth-child(2) { animation-delay:.2s; } .anim-dots i:nth-child(3) { animation-delay:.4s; }
+@keyframes anim-dot { 0%,80%,100% { opacity:.2; } 40% { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .anim-dots i { animation:none; opacity:1; } }

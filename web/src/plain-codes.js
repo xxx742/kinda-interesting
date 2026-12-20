@@ -1,0 +1,318 @@
+// Shared display-only mapping from internal engineering codes to short plain Chinese.
+// Never mutates stored records; preserves Publisher Original / ASR / AI Interpretation / Saved / User Confirmed distinctions.
+
+const TIMEZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+const MODEL_MAP = {
+  luna56: 'Luna 6',
+  'gpt-5.6-luna': 'Luna 6',
+  luna: 'Luna 6',
+  'gpt-6-luna': 'Luna 6',
+  sol61: 'Sol 6.2',
+  'gpt-6.2-sol': 'Sol 6.2',
+  'gpt-6.1-sol': 'Sol 6.2',
+  hydrogen: 'Gemini 4',
+  hydrogen_low: 'Gemini 4 · 快',
+  'gemini-4-hydrogen-medium': 'Gemini 4',
+  'gemini-4-hydrogen-low': 'Gemini 4 · 快',
+  deepseek: 'DeepSeek',
+  'deepseek-flash': 'DeepSeek',
+  'deepseek-chat': 'DeepSeek',
+  'deepseek-reasoner': 'DeepSeek',
+  'test-fixture': '测试夹具（非模型）',
+  fixture: '测试夹具（非模型）',
+};
+
+const PROVIDER_MAP = {
+  codex: '本机 Codex',
+  'codex-cli': '本机 Codex',
+  codex_cli: '本机 Codex',
+  'openai-codex': '本机 Codex',
+  'agy-cli': '本机 Antigravity',
+  agy: '本机 Antigravity',
+  antigravity: '本机 Antigravity',
+  deepseek: 'DeepSeek API',
+  fixture: '测试夹具',
+};
+
+const STATUS_MAP = {
+  SUCCESS: '已完成',
+  DONE: '已完成',
+  COMPLETED: '已完成',
+  PASS: '通过',
+  PASSED: '通过',
+  VALID: '通过',
+  ADOPTED: '已采用',
+  PARTIAL: '部分完成',
+  PENDING: '待处理',
+  WAITING: '待处理',
+  RUNNING: '进行中',
+  SKIPPED: '已跳过',
+  INTERRUPTED: '已中断',
+  FAILED: '未完成',
+  ERROR: '未完成',
+  FAIL: '未通过',
+  REJECTED: '未通过',
+  READ_ONLY_NOT_ADOPTED: '只读 · 未采用',
+  DRAFT_READY: '草稿待核对',
+  BUSY: '本机正忙',
+  SUCCESS_WITH_NEW_ITEMS: '已同步 · 有新内容',
+  SUCCESS_NO_NEW_ITEMS: '已同步 · 无新内容',
+  INCOMPLETE_CONTENT: '源站未返回内容',
+  AUTH_REQUIRED: '需要来源凭据',
+  SOURCE_REFUSED: '源站拒绝访问',
+  SOURCE_UNAVAILABLE: '连不上源站',
+  VERIFIED: '已验证',
+  CONFIGURED_NOT_INFERENCE_VERIFIED: '已配置 · 尚未验证推理',
+  IMPLEMENTED_UNVERIFIED: '已接通 · 未验证',
+  NOT_VERIFIED: '尚未检查',
+  UNVERIFIED: '尚未验证',
+  MISSING_AUTHORIZATION: '缺少授权',
+  ACCESS_DENIED: '缺少授权',
+  MISSING_ADAPTER: '缺少适配器',
+  UNSUPPORTED: '暂不支持',
+  DISABLED_HERE: '本环境停用',
+  UNAVAILABLE: '不可用',
+  NOT_PERFORMED: '未进行',
+  UNKNOWN: '未记录',
+  UNKNOWN_NOT_RECORDED: '未记录',
+  UNKNOWN_NOT_RETURNED_BY_CLI_EVENTS: '未记录',
+  RECOMMENDED: '建议关联',
+  EXPLORATORY: '探索性候选',
+  NOT_RECOMMENDED: '不建议建立',
+  SOURCE_EXCERPT: '来源摘录',
+  MANUAL_REFRESH: '手动触发',
+  SCHEDULED: '定时任务',
+  TRIGGERED: '已触发',
+  GENERATED: '已生成',
+  complete: '完整',
+  incomplete: '不完整',
+};
+
+const COVERAGE_MAP = {
+  FULL_TEXT: '全文',
+  RSS_TEXT_ONLY: 'RSS 正文',
+  RSS_TEXT_SAVED: 'RSS 正文',
+  DESCRIPTION_ONLY: '依据节目简介',
+  DESCRIPTION_ONLY_NOT_TRANSCRIBED: '依据节目简介',
+  FULL_ASR_UNREVIEWED: '机器转录，未逐字听校',
+  ASR_TRANSCRIPT_UNREVIEWED: '机器转录，未逐字听校',
+  ASR_UNREVIEWED_NOT_VERIFIED_SPEECH: '机器转录，未逐字听校',
+  MACHINE_CHECKED_NOT_WORD_VERIFIED: '机器检查通过，未逐字听校',
+  SELECTED_CHAPTER_PASSAGES_NOT_EXHAUSTIVE: '部分章节选段',
+};
+
+const SUPPORT_MAP = {
+  'SOURCE-SUPPORTED': '来源陈述 · 未独立核实',
+  SOURCE_SUPPORTED: '来源陈述 · 未独立核实',
+  SOURCE_ESTABLISHED: '来源陈述 · 未独立核实',
+  'AI-INFERRED': 'AI 推断',
+  AI_INFERRED: 'AI 推断',
+  'AI-CALCULATED': 'AI 计算 · 基于来源数字',
+  AI_CALCULATED: 'AI 计算 · 基于来源数字',
+  AI_DRAFT_NOT_FACT_CHECKED: 'AI 解读，未核实',
+  AI_INTERPRETATION: 'AI 解读，未核实',
+  AI_PROPOSED: 'AI 提议',
+  AI_ADAPTED: 'AI 改编',
+  SOURCE_DERIVED: '基于来源整理',
+  USER_CONFIRMED: '你已确认',
+  SAVED: '已保存',
+  ARCHIVED: '已归档',
+  HISTORICAL: '历史导入 · 未保存',
+  UNSAVED: '未保存',
+  UNKNOWN: '尚未核实',
+  UNVERIFIED: '尚未核实',
+};
+
+const CONTRACT_MAP = {
+  'reading-record-v3.5': '阅读记录',
+  'reading-record-v3.4': '阅读记录',
+  'reading-record-v3.3': '阅读记录',
+  'reading-record-v3.2': '阅读记录',
+  'reading-record-v3.1': '阅读记录',
+  'reading-record-v3': '阅读记录',
+  'shared-intelligence-v2': '共享研究结构',
+  'shared-intelligence-v1': '共享研究结构',
+  'deep-reader-v2': '深度阅读（旧版）',
+  'deep-intelligence-v2': '论证分析（旧版）',
+  'editorial-deep-v1': '编辑研究草稿',
+  'e227-editorial-transfer-v1': '编辑试点分析',
+  'e255-editorial-v1': '编辑试点分析',
+  'two-stage-interview-v1': '两阶段试点分析',
+  'daily-brief-reader-v4': '速览',
+  'daily-brief-reader-v3': '速览',
+  'daily-brief-reader-v2': '速览',
+  'daily-brief-reader-v1': '速览',
+  'book-chapter-v1': '书章阅读记录',
+  'connection-semantic-v1': '关联语义比较',
+  'podcast-machine-check-v1': '播客机器检查',
+  'argument-v2': '论证重建',
+  'argument-v1': '论证重建',
+};
+
+const STAGE_MAP = {
+  SCREEN: '初筛',
+  screening: '初筛',
+  QUICK: '速览',
+  quick: '速览',
+  FOCUS: '选推荐',
+  focus: '选推荐',
+  CARDS: '有意思在哪',
+  cards: '有意思在哪',
+  ATTACH: '挂接',
+  attach: '挂接',
+  DEEP: '读透',
+  deep: '读透',
+  source: '来源同步',
+  imports: '导入检查',
+  sync: '订阅同步',
+};
+
+const EXCLUSION_MAP = {
+  ARCHIVE: '超过归档窗口',
+  ARTICLE_OUTSIDE_48H: '文章超过 48 小时窗口',
+  PODCAST_ARCHIVE: '播客归档期外',
+  NO_DATE: '未提供发布日期',
+  DUPLICATE: '重复内容',
+  INCOMPLETE_CONTENT: '内容不完整',
+};
+
+const MESSAGE_PATTERNS = [
+  [/Feed returned no articles/i, '源站未返回文章'],
+  [/RSS fetch\/parse failed:\s*ValueError/i, 'RSS 格式解析失败'],
+  [/RSS fetch\/parse failed/i, 'RSS 获取或解析失败'],
+  [/Enclosure returned non-audio MIME type/i, '音频地址未返回有效音频文件'],
+  [/已批准的模型不可用或 SHA 不符/i, '本机语音模型未就绪'],
+  [/Publisher notes via Apple Podcasts directory,\s*not analyzed/i, '仅通过 Apple 播客目录获取节目简介，尚未分析'],
+  [/No model or user judgment is generated by transcription adoption/i, '采用转录不生成模型或用户判断'],
+  [/No automated recommendation;\s*workspace review owns this judgment/i, '未自动生成推荐；由你在工作区审阅判断'],
+  [/Audio has not been downloaded/i, '尚未下载音频'],
+  [/Local public metadata\/audio\/transcript acquisition state/i, '本地公开元数据、音频与转录采集状态'],
+  [/urlopen error|Connection reset/i, '网络连接未成功'],
+  [/timeout/i, '请求超时'],
+];
+
+const CODE_TOKEN_RE = /\/Users\/[^\s]+|\b[0-9a-f]{16,}\b|\b[A-Z][A-Z0-9_]{5,}\b|\b[a-z][a-z0-9-]*-v[0-9]+(?:\.[0-9]+)?(?:-[a-z0-9]+)?\b/g;
+
+export function humanModelName(value) {
+  if (!value) return '';
+  const raw = String(value).trim();
+  if (MODEL_MAP[raw]) return MODEL_MAP[raw];
+  const lower = raw.toLowerCase();
+  if (MODEL_MAP[lower]) return MODEL_MAP[lower];
+  if (lower.includes('gpt-5.6') || lower.includes('luna 5.6')) return 'Luna 6';
+  if (lower.includes('gpt-6-luna') || lower.includes('gpt-6 luna')) return 'Luna 6';
+  if (lower.includes('gpt-6.1') || lower.includes('sol 6.1')) return 'Sol 6.2';
+  if (lower.includes('gpt-6.2') || lower.includes('sol')) return 'Sol 6.2';
+  if (lower.includes('gemini-4') || lower.includes('hydrogen')) return lower.includes('low') ? 'Gemini 4 · 快' : 'Gemini 4';
+  if (lower.includes('deepseek')) return 'DeepSeek';
+  if (lower.includes('whisper') || lower.includes('large-v3')) return '本机语音转文字';
+  if (/^[A-Z_]{6,}$/.test(raw) || /-v[0-9]/.test(raw)) return '未记录';
+  return raw;
+}
+
+export function humanProvider(value) {
+  if (!value) return '';
+  const raw = String(value).trim();
+  return PROVIDER_MAP[raw] || PROVIDER_MAP[raw.toLowerCase()] || raw;
+}
+
+export function humanStatus(value) {
+  if (value == null || value === '') return '未记录';
+  const raw = String(value).trim();
+  const mapped = STATUS_MAP[raw] || STATUS_MAP[raw.toUpperCase()] || SUPPORT_MAP[raw] || SUPPORT_MAP[raw.toUpperCase()];
+  if (mapped) return mapped;
+  if (/^[A-Z0-9_]{6,}$/.test(raw) || /-v[0-9]/.test(raw)) return humanMessage(raw) || '未记录';
+  return raw;
+}
+
+export function humanCoverage(value, {hasTranscript} = {}) {
+  if (!value) return '未记录';
+  const raw = String(value).trim();
+  if (hasTranscript === false && ['DESCRIPTION_ONLY','DESCRIPTION_ONLY_NOT_TRANSCRIBED'].includes(raw.toUpperCase())) {
+    return '只有节目简介，未转录';
+  }
+  return COVERAGE_MAP[raw] || COVERAGE_MAP[raw.toUpperCase()] || raw;
+}
+
+export function humanSupportStatus(value) {
+  if (!value) return '尚未核实';
+  const raw = String(value).trim();
+  return SUPPORT_MAP[raw] || SUPPORT_MAP[raw.toUpperCase()] || raw;
+}
+
+export function humanContract(value) {
+  if (!value) return '';
+  const raw = String(value).trim();
+  if (CONTRACT_MAP[raw]) return CONTRACT_MAP[raw];
+  if (/^quick-v/i.test(raw)) return '速览';
+  if (/^rf-v/i.test(raw)) return '研究关注基线';
+  if (/-v[0-9]/i.test(raw)) return '既有分析格式';
+  return raw;
+}
+
+export function humanStage(value) {
+  if (!value) return '';
+  const raw = String(value).trim();
+  return STAGE_MAP[raw] || STAGE_MAP[raw.toUpperCase()] || raw;
+}
+
+export function humanExclusion(value) {
+  if (!value) return '';
+  const raw = String(value).trim();
+  return EXCLUSION_MAP[raw] || EXCLUSION_MAP[raw.toUpperCase()] || raw;
+}
+
+export function humanTimestamp(iso, { withYear = false } = {}) {
+  if (!iso) return '';
+  const ts = Date.parse(iso);
+  if (!Number.isFinite(ts)) return '';
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: TIMEZONE,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date(ts)).map(p => [p.type, p.value])
+  );
+  const base = `${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
+  return withYear ? `${parts.year}-${base}` : base;
+}
+
+export function humanUsage(usage) {
+  if (!usage || typeof usage !== 'object') return '';
+  const inp = usage.input_tokens ?? usage.prompt_tokens;
+  const out = usage.output_tokens ?? usage.completion_tokens;
+  if (inp == null && out == null) return '';
+  const parts = [];
+  if (inp != null) parts.push(`输入 ${Number(inp).toLocaleString('en-US')}`);
+  if (out != null) parts.push(`输出 ${Number(out).toLocaleString('en-US')}`);
+  return parts.join(' / ') + ' Token';
+}
+
+export function humanMessage(text) {
+  if (!text) return '';
+  let s = String(text).trim();
+  for (const [re, replacement] of MESSAGE_PATTERNS) {
+    if (re.test(s)) return replacement;
+  }
+  s = s.replace(/\b[A-Z]\d+\s*方向/g, '同方向');
+  // Replace inline known engineering codes in mixed prose
+  s = s.replace(CODE_TOKEN_RE, token => {
+    if (/^\/Users\//.test(token)) return '本机文件';
+    if (/^[0-9a-f]{16,}$/i.test(token)) return '';
+    if (COVERAGE_MAP[token]) return COVERAGE_MAP[token];
+    if (SUPPORT_MAP[token]) return SUPPORT_MAP[token];
+    if (STATUS_MAP[token]) return STATUS_MAP[token];
+    if (CONTRACT_MAP[token]) return CONTRACT_MAP[token];
+    if (EXCLUSION_MAP[token]) return EXCLUSION_MAP[token];
+    if (/-v[0-9]/.test(token)) return humanContract(token);
+    return '';
+  });
+  // Clean up orphaned punctuation left after stripped tokens
+  s = s.replace(/\s*[·：:]\s*(?=$|[·])/g, '').replace(/\s{2,}/g, ' ').trim();
+  return s;
+}

@@ -1,0 +1,207 @@
+/* 有点意思 v2 · shared visual layer (batch A, from the approved whole-product prototype, frame v1 · design rules).
+   Imported once from main.jsx after editorial-workspace.css; later batches reuse these classes and ./viz.jsx.
+   Four type sizes only (24 serif / 18 serif / 15 body / 12 caption), three tag kinds, two card kinds,
+   colour = which layer a thing belongs to, eight shared glyphs. Sizes come from the root scale in editorial-workspace.css. */
+:root {
+ /* colour roles: accent = the net (questions, points) · ink-green = brand · dd = 读透 论证 · warm = 读透 解法 / 方法 · text = core, bridge · line = unreferenced, empty */
+ --ink-green:#1c3328; --dd:#4a6378; --dd-soft:#e8eef3; --warm:#8a5a1c; --warm-soft:#f6ecdc; --faint:#6f7d74; --mark:#f3e6a6;
+ /* the four sizes */
+ --vz-title:600 var(--fs-24)/var(--lh-34) var(--editorial-face);
+ --vz-heading:600 var(--fs-18)/var(--lh-26) var(--editorial-face);
+ --vz-body:400 var(--fs-15)/var(--lh-27) var(--ui-face);
+ --vz-caption:400 var(--fs-12)/var(--lh-18) var(--ui-face);
+}
+:root[data-theme=dark] { --ink-green:#cfe3d4; --dd:#a9c3d8; --dd-soft:#2b3b48; --warm:#e5c086; --warm-soft:#3d3426; --faint:#9fb0ad; --mark:#5c5326; }
+
+.vz-title { font:var(--vz-title); margin:0; }
+.vz-heading { font:var(--vz-heading); margin:0; }
+.vz-body { font:var(--vz-body); }
+.vz-caption { font:var(--vz-caption); color:var(--muted); }
+
+/* ---- tags: status = thin outline · position = pale-green fill · type = unboxed bold ---- */
+.vz-tag { display:inline-flex; align-items:center; gap:4px; font:var(--vz-caption); border-radius:4px; padding:1px 7px; white-space:nowrap; }
+.vz-tag-status { color:var(--muted); border:1px solid var(--line); }
+.vz-tag-status.is-ai { color:var(--accent); border-color:color-mix(in srgb,var(--accent) 40%,var(--line)); }
+.vz-tag-position { color:var(--accent); background:var(--accent-soft); }
+.vz-tag-position.is-pool { color:var(--muted); background:var(--surface-soft); }
+.vz-tag-type { color:var(--text); font-weight:600; padding-left:0; padding-right:0; }
+
+/* ---- cards: document block (soft panel, label + status left, content right) · list row (no border, hover tint) ---- */
+.vz-doc { background:var(--surface-soft); border:1px solid var(--line); border-radius:12px; padding:20px 22px; }
+.vz-doc > header { display:flex; align-items:baseline; gap:10px; margin-bottom:8px; }
+.vz-doc > header h3 { font:var(--vz-heading); margin:0; }
+.vz-doc-row { display:grid; grid-template-columns:148px minmax(0,1fr); gap:16px; padding:12px 0; border-top:1px solid var(--line); }
+.vz-doc > header + .vz-doc-row { border-top:0; }
+.vz-doc-label { display:flex; flex-direction:column; gap:2px; font:600 var(--fs-15)/var(--lh-22) var(--ui-face); }
+.vz-doc-label small { font:var(--vz-caption); color:var(--faint); font-weight:400; }
+.vz-doc-value { font:var(--vz-body); min-width:0; }
+.vz-doc-value p { margin:0; }
+.vz-row { display:block; width:100%; border:0!important; background:transparent!important; border-radius:6px; padding:8px 6px!important; }
+.vz-row:hover { background:var(--accent-soft)!important; }
+
+/* ---- glyph 1/2 · point: filled = in the net, hollow = in the pool ---- */
+.vz-points { display:inline-flex; gap:3px; align-items:center; vertical-align:middle; }
+.vz-point { display:inline-block; width:8px; height:8px; border-radius:50%; flex:none; }
+.vz-point.is-in { background:var(--accent); }
+.vz-point.is-pool { border:1.5px solid var(--accent); }
+.vz-point.is-wait { border:1.5px dashed var(--accent); box-sizing:border-box; }
+/* ---- glyph 3/4 · question circle (svg) and today-new dashed halo ---- */
+.vz-q-core { fill:var(--text); }
+.vz-q-est { fill:var(--surface); stroke:var(--text); stroke-width:1.5; }
+.vz-halo { fill:none; stroke:var(--accent); stroke-width:2; stroke-dasharray:2 3; }
+/* ---- glyph 5 · count squares: one square = one thing ---- */
+.vz-counts { display:inline-flex; gap:4px; flex-wrap:wrap; align-items:center; }
+.vz-count { display:inline-block; width:22px; height:12px; border-radius:3px; flex:none; }
+.vz-count.is-a { background:var(--accent); }
+.vz-count.is-b { background:color-mix(in srgb,var(--accent) 45%,var(--surface)); }
+.vz-count.is-c { border:1.5px solid var(--faint); background:transparent; }
+/* ---- glyph 6 · position track: one cell = one paragraph / page / podcast segment ---- */
+.vz-track { display:block; max-width:100%; }
+.vz-track .c { fill:var(--line); } .vz-track .net { fill:var(--accent); } .vz-track .dd { fill:var(--dd); } .vz-track .sol { fill:var(--warm); }
+/* ---- glyph 7 · evidence bar: vertical line left of the source paragraphs an interpretation relies on ---- */
+.vz-evidence { padding-left:12px; border-left:3px solid var(--dd); }
+/* ---- glyph 8 · minimap: whole text thumbnail on the right of long content, blocks = side-note positions ---- */
+.vz-minimap { display:block; cursor:pointer; }
+.vz-minimap .c { fill:var(--line); } .vz-minimap .net { fill:var(--accent); } .vz-minimap .dd { fill:var(--dd); } .vz-minimap .sol { fill:var(--warm); }
+.vz-minimap .vp { fill:none; stroke:var(--text); stroke-width:1.2; }
+
+/* ---- brand ("有点意思", variant C: 口 = filled ink-green circle; variant E = ring, one constant in viz.jsx) ---- */
+.vz-dian { width:1em; height:1em; vertical-align:-0.12em; }
+.vz-dian .st path { stroke:var(--accent); stroke-width:11; stroke-linecap:round; fill:none; }
+.vz-dian .dot { fill:var(--ink-green); }
+.vz-dian .ring { fill:none; stroke:var(--ink-green); stroke-width:8.5; }
+
+/* ---- shell: rail ---- */
+.brand { font:600 28px/1.12 var(--editorial-face); letter-spacing:.02em; }
+.brand em { font-style:normal; font-weight:600; }
+.brand-slogan { margin:12px 0 24px!important; color:var(--text); opacity:.78; font:400 var(--fs-14)/var(--leading-base) var(--ui-face); letter-spacing:.02em; }
+.workspace-rail nav { gap:2px; }
+.workspace-rail nav button { min-height:0; padding:8px 10px; font-size:var(--fs-15); justify-content:space-between; }
+.workspace-rail nav button > span:first-child { font-size:inherit; width:auto; text-align:left; }
+.workspace-rail nav button > .workspace-icon { display:none; }
+.workspace-rail nav button small { font:var(--vz-caption); font-weight:400; color:var(--faint); }
+.rail-net { margin-top:22px; border-top:1px solid var(--line); padding-top:12px; }
+.rail-net h2 { margin:0; font:600 var(--fs-12)/var(--lh-18) var(--ui-face); color:var(--muted); }
+.rail-net button { display:block; width:100%; border:0!important; background:transparent!important; padding:0!important; min-height:0!important; }
+.rail-net svg { display:block; width:100%; height:auto; margin:6px 0; }
+.rail-net p { margin:0; font:var(--vz-caption); color:var(--faint); line-height:1.6; }
+.rail-foot { margin-top:auto; font:var(--vz-caption); color:var(--faint); }
+.rail-foot .rail-agent { margin-top:4px; color:var(--accent); font-weight:600; }
+.mini-net .e { stroke:var(--faint); stroke-opacity:.45; fill:none; }
+.mini-net .rel { stroke:var(--warm); }
+.mini-net .n-core { fill:var(--text); }
+.mini-net .n-hl { fill:var(--accent); stroke:var(--accent); }
+.mini-net .mini-q { cursor:pointer; outline:none; } .mini-net .mini-q:focus-visible circle { stroke:var(--accent); stroke-width:3px; }
+.mini-net { cursor:pointer; }
+.mini-net .n-est { fill:var(--surface); stroke:var(--text); }
+.mini-net .n-cand { fill:var(--surface); stroke:var(--faint); }
+.mini-net .a { fill:var(--faint); fill-opacity:.55; }
+
+/* ---- shell: top bar = search + Update my brief only ---- */
+.toolbar-actions { gap:12px; }
+.toolbar-actions .brief-update { font-size:var(--fs-13); min-height:34px; }
+.brief-update-wrap { position:relative; display:inline-flex; }
+.brief-first-note { max-width:32rem; margin:0; color:var(--muted); font-size:var(--fs-12); line-height:var(--lh-16); white-space:normal; }
+.brief-update-wrap .brief-left-line { position:absolute; top:calc(100% + 1px); right:0; white-space:nowrap; font-size:var(--fs-12); line-height:var(--lh-16); color:var(--muted); }
+.brief-update-wrap .brief-left-open { border:0; background:none; padding:0; min-height:0; font:inherit; color:var(--muted); text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+.brief-update-wrap .brief-left-open:hover { color:var(--text); }
+.brief-update-wrap .brief-left-open:focus-visible, .brief-panel-close:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.brief-panel { position:absolute; top:calc(100% + 22px); right:0; z-index:40; width:min(460px,70vw); max-height:min(70vh,560px); overflow:auto; box-sizing:border-box; padding:12px 16px 14px; border:1px solid var(--line); border-radius:8px; background:var(--surface); box-shadow:0 8px 28px rgba(0,0,0,.14); white-space:normal; text-align:left; font-size:var(--fs-13); line-height:var(--lh-20); color:var(--text); }
+.brief-panel > header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:4px; }
+.brief-panel > header h2 { margin:0; font:600 var(--fs-14)/var(--lh-22) var(--ui-face); }
+.brief-panel-close { border:0; background:none; padding:0 4px; min-height:0; font-size:var(--fs-20); line-height:1; color:var(--muted); cursor:pointer; }
+.brief-panel .brief-progress { margin-top:4px; }
+.brief-panel .brief-failed li { list-style:none; margin:0 0 8px; }
+.brief-panel .brief-failed ul { padding-left:0; }
+.brief-panel .brief-failed .brief-why { display:block; color:var(--muted); font-size:var(--fs-12); }
+.brief-panel .brief-kept { color:var(--muted); }
+.brief-panel .brief-failed button { white-space:nowrap; }
+.brief-panel .brief-failed-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+.brief-panel .brief-failed .brief-dismiss { background:transparent; color:var(--muted); border-color:var(--line); }
+.brief-panel .brief-failed .brief-dismiss:hover { color:var(--text); }
+.brief-panel .brief-capped { color:var(--muted); }
+
+/* ---- settings · 外观 ---- */
+.appearance-choice { display:inline-flex; gap:0; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+.editorial-app .appearance-choice button { border:0; border-radius:0; min-height:34px; background:transparent; color:var(--muted); font-size:var(--fs-13); }
+.editorial-app .appearance-choice button[aria-pressed=true] { background:var(--accent-soft); color:var(--accent); font-weight:600; }
+/* prototype rail width at 1440 (a stored drag width, if any, still wins) */
+:root { --rail:clamp(190px,13.9vw,210px); }
+
+/* ---- batch B · list row (今日 + 资料库) ---- */
+.collection-list { container-type:inline-size; }
+.vz-row { text-align:left; box-shadow:inset 0 -1px 0 var(--line); border-radius:6px; }
+.vz-row.is-selected { background:var(--accent-soft)!important; box-shadow:inset 3px 0 0 var(--accent),inset 0 -1px 0 var(--line); }
+.vz-li { display:grid; grid-template-columns:56px minmax(0,1fr); gap:3px 12px; align-items:start; }
+.vz-li-cv { width:56px; height:56px; border-radius:6px; overflow:hidden; background:transparent; border:1px dashed var(--line); box-sizing:border-box; }
+.vz-li-cv:has(img) { border:0; background:var(--line); }
+.vz-li-cv img { width:100%; height:100%; object-fit:cover; display:block; }
+.book-edition-card .vz-li-cv { height:76px; }
+.book-edition-card .book-cover { width:100%; height:100%; box-sizing:border-box; }
+.vz-li-main { display:grid; gap:3px; min-width:0; }
+.vz-li-ex { font:var(--vz-caption); font-size:var(--fs-13); line-height:var(--lh-20); color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin:1px 0 3px; }
+.vz-li-meta { font:var(--vz-caption)!important; color:var(--muted); }
+.vz-li-title { font:600 var(--fs-16)/var(--lh-25) var(--editorial-face); color:var(--text); }
+.vz-pointsline { display:grid; grid-column:1/-1; min-width:0; gap:2px; font:var(--vz-caption); color:var(--muted); }
+.vz-pointsline .vz-points { flex:none; flex-wrap:wrap; row-gap:3px; line-height:var(--lh-20); display:inline-flex; align-items:center; min-height:20px; }
+.vz-pointsline .vz-point { box-sizing:border-box; }
+.vz-pointsline.is-inline { grid-template-columns:auto minmax(0,1fr); column-gap:8px; align-items:center; }  /* 12-14 user: up to 5 dots share the text's row; more get their own row */
+.vz-pointsline-text { min-width:0; line-height:var(--lh-20); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+/* ---- batch B · 资料库 figures ---- */
+.vz-figs { display:grid; gap:10px; margin:14px 0 4px; min-width:0; }
+.vz-fig { min-width:0; margin:0; border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--surface); }
+.vz-fig figcaption { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:2px 10px; font:var(--vz-caption); color:var(--muted); margin-bottom:6px; }
+.vz-fig figcaption .sw { display:inline-block; width:9px; height:9px; border-radius:2px; margin:0 3px 0 6px; vertical-align:-1px; }
+.vz-fig .sw.is-a { background:var(--accent); } .vz-fig .sw.is-e { background:var(--dd); } .vz-fig .sw.is-b { background:var(--faint); }
+.vz-fig p { margin:6px 0 0; font:var(--vz-caption); color:var(--muted); }
+.vz-link { border:0!important; background:transparent!important; padding:0!important; min-height:0!important; color:var(--accent); font:var(--vz-caption); text-decoration:underline; cursor:pointer; }
+.vz-bars svg { display:block; width:100%; height:34px; user-select:none; }
+.vz-bars .a { fill:var(--accent); } .vz-bars .e { fill:var(--dd); } .vz-bars .b { fill:var(--faint); } .vz-bars .z { fill:var(--line); } .vz-bars .hit { fill:transparent; }
+.vz-bars .sel { fill:color-mix(in srgb,var(--text) 6%,transparent); stroke:var(--text); stroke-width:1; stroke-dasharray:3 3; vector-effect:non-scaling-stroke; pointer-events:none; }
+.vz-bars .axis { display:flex; justify-content:space-between; margin-top:3px; font:var(--vz-caption); color:var(--faint); }
+.vz-seg { display:flex; gap:2px; height:24px; }
+.vz-seg button { border:0!important; border-radius:3px!important; min-height:0!important; padding:0 4px!important; font:600 var(--fs-12)/1 var(--ui-face)!important; cursor:pointer; min-width:26px; }
+.vz-seg button.is-bridge, .vz-seg-key .is-bridge { background:var(--text)!important; color:var(--surface)!important; }
+.vz-seg button.is-linked, .vz-seg-key .is-linked { background:var(--accent)!important; color:var(--surface)!important; }
+.vz-seg button.is-pool, .vz-seg-key .is-pool { background:color-mix(in srgb,var(--accent) 35%,var(--surface))!important; color:var(--text)!important; }
+.vz-seg button.off { opacity:.4; }
+.vz-seg button.on { outline:2px solid var(--accent); outline-offset:1px; }
+.vz-seg-key { display:flex; flex-wrap:wrap; gap:2px 12px; margin-top:6px; }
+.vz-seg-key button { border:0!important; background:transparent!important; padding:0!important; min-height:0!important; font:var(--vz-caption)!important; color:var(--muted); cursor:pointer; }
+.vz-seg-key button.on { color:var(--text); font-weight:600!important; }
+.vz-seg-key i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:4px; }
+.vz-seg-key span { font:var(--vz-caption); color:var(--muted); }
+.vz-seg .is-rest, .vz-seg-key .is-rest { background:var(--line); }
+.vz-seg-main { height:10px; gap:1px; margin-top:3px; border-radius:2px; overflow:hidden; }
+.vz-seg-main button { min-width:2px!important; padding:0!important; border-radius:0!important; }
+.vz-seg-main .is-rest { display:block; min-width:2px; }
+.vz-seg-main button.on { outline-offset:-2px; }
+.vz-zoom-k { font:var(--vz-caption); font-size:var(--fs-10); color:var(--faint); margin:2px 0 1px; }
+.vz-seg-zoom { height:16px; }
+.vz-seg-zoom button { text-align:left; min-width:18px!important; font-size:var(--fs-10)!important; }
+/* ④ one block: category switch + 柱图 + 位置条 in a single card (~230px) */
+.vz-top { min-width:0; border:1px solid var(--line); border-radius:8px; background:var(--surface); padding:8px 10px; margin:12px 0 4px; display:grid; gap:6px; }
+.vz-top .collection-tabs { width:100%; padding:3px; border-radius:6px; }
+.vz-top .collection-tabs button { min-height:28px; padding:2px 6px; }
+.vz-top .book-intake { margin:0; border:0; background:transparent; }
+.vz-top .vz-figs { display:grid; gap:6px; margin:0; }
+.vz-top .vz-fig { margin:0; border:0; border-radius:0; padding:0; background:transparent; }
+.vz-top .vz-fig figcaption { font-size:var(--fs-11); line-height:var(--lh-16); gap:0 8px; margin-bottom:2px; }
+.vz-top .vz-bars .axis { margin-top:1px; }
+.vz-top .vz-seg-key { margin-top:3px; gap:0 8px; }
+.vz-top .vz-seg-key button, .vz-top .vz-seg-key span { font-size:var(--fs-11)!important; line-height:var(--lh-16)!important; }
+.vz-top .vz-bars .axis { font-size:var(--fs-10); line-height:var(--lh-15); }
+.collection-tabs[aria-label="Library collections"] button[aria-selected=true],
+.collection-tabs[aria-label="Favorite collections"] button[aria-selected=true] { background:var(--ink-green); color:var(--surface); box-shadow:none; }
+.collection-tabs[aria-label="Library collections"] button[aria-selected=true] small,
+.collection-tabs[aria-label="Favorite collections"] button[aria-selected=true] small { color:inherit; opacity:.8; }
+
+/* v1.1 / v10.4: one page-title size (24 serif) everywhere */
+:root { --type-page-title:var(--vz-title); }
+.vz-row { border-radius:0; } .vz-row:hover, .vz-row.is-selected { border-radius:6px; }
+/* ---- batch B · 设置 → 来源 sparkline ---- */
+.settings-source { grid-template-columns:28px minmax(0,1fr) 230px auto!important; }
+.vz-spark { display:grid; gap:3px; margin-top:4px; }
+.vz-spark svg { display:block; width:100%; height:26px; }
+.vz-spark .a { fill:var(--accent); } .vz-spark .e { fill:var(--dd); } .vz-spark .z { fill:var(--line); }
+.vz-spark span { font:var(--vz-caption); color:var(--muted); } .vz-spark b { color:var(--text); font-weight:600; }

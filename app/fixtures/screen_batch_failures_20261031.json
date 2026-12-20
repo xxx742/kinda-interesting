@@ -1,0 +1,191 @@
+{
+  "136511": {
+    "response": {
+      "type": "json_object",
+      "results": [
+        {
+          "record_id": "WeChatRSS:synthetic-batch1-001",
+          "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "quick_insight": "SYNTHETIC 示例一：分析研发投入与现金流回收周期之间的结构性张力，指出资本开支增长快于商业化收入时的财务约束。",
+          "priority": "READ",
+          "reason": "SYNTHETIC 论证链条完整，适合快速把握投入与回报机制。",
+          "evidence_ids": ["p0001", "p0002", "p0003"],
+          "boundary": "SYNTHETIC 合成测试夹具，仅用于验证 schema 与响应清洗逻辑。",
+          "attention_value": "展示资本开支与现金流约束的对照视角。",
+          "editorial_priority": "HIGH",
+          "reading_depth": "DEEP"
+        },
+        {
+          "record_id": "WeChatRSS:synthetic-batch1-002",
+          "content_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "quick_insight": "SYNTHETIC 示例二：讨论标准化流程如何降低组织协作摩擦，同时在需求变化加快时带来僵化成本。",
+          "priority": "READ",
+          "reason": "SYNTHETIC 有具体机制与反例，适合精读。",
+          "evidence_ids": ["p0004", "p0005", "p0006"],
+          "boundary": "SYNTHETIC 合成测试夹具，非真实文章内容。",
+          "attention_value": "区分流程标准化收益与适应性损失的边界。",
+          "editorial_priority": "HIGH",
+          "reading_depth": "DEEP"
+        },
+        {
+          "record_id": "WeChatRSS:synthetic-batch1-003",
+          "content_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "quick_insight": "SYNTHETIC 示例三：当前仅包含开头节选，核心论据缺失，暂无法判断完整论证强弱。",
+          "priority": "UNKNOWN",
+          "reason": "SYNTHETIC 仅为节选片段，缺少关键前提。",
+          "evidence_ids": ["p0007", "p0008"],
+          "boundary": "SYNTHETIC 合成测试夹具，模拟段落不连续的节选输入。",
+          "attention_value": "提示在材料不完整时保持 UNKNOWN 判断。",
+          "editorial_priority": "LOW",
+          "reading_depth": "QUICK"
+        }
+      ]
+    },
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["results"],
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "record_id",
+              "content_sha256",
+              "quick_insight",
+              "priority",
+              "reason",
+              "evidence_ids",
+              "boundary",
+              "attention_value",
+              "editorial_priority",
+              "reading_depth"
+            ],
+            "properties": {
+              "record_id": {
+                "type": "string",
+                "enum": [
+                  "WeChatRSS:synthetic-batch1-001",
+                  "WeChatRSS:synthetic-batch1-002",
+                  "WeChatRSS:synthetic-batch1-003"
+                ]
+              },
+              "content_sha256": {
+                "type": "string",
+                "enum": [
+                  "1111111111111111111111111111111111111111111111111111111111111111",
+                  "2222222222222222222222222222222222222222222222222222222222222222",
+                  "3333333333333333333333333333333333333333333333333333333333333333"
+                ]
+              },
+              "quick_insight": {"type": "string", "maxLength": 220},
+              "priority": {"type": "string", "enum": ["READ", "SKIM", "SKIP", "UNKNOWN"]},
+              "reason": {"type": "string", "maxLength": 180},
+              "evidence_ids": {"type": "array", "items": {"type": "string"}, "maxItems": 6},
+              "boundary": {"type": "string", "maxLength": 300},
+              "attention_value": {"type": "string", "minLength": 1, "maxLength": 180},
+              "editorial_priority": {"type": "string", "enum": ["HIGH", "MEDIUM", "LOW"]},
+              "reading_depth": {"type": "string", "enum": ["QUICK", "DEEP", "TRANSCRIBE_FIRST"]}
+            }
+          }
+        }
+      }
+    }
+  },
+  "e7e6ee": {
+    "response": {
+      "results": [
+        {
+          "record_id": "WeChatRSS:synthetic-batch2-001",
+          "content_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+          "quick_insight": "SYNTHETIC 示例四：讨论基础设施规划中的长尾故障与有效吞吐指标。",
+          "priority": "READ",
+          "reason": "SYNTHETIC 给出具体工程机制。",
+          "evidence_ids": ["p0001", "p0002", "p0003"],
+          "boundary": "SYNTHETIC 合成测试夹具。",
+          "attention_value": "区分峰值指标与实际有效吞吐。",
+          "editorial_priority": "HIGH",
+          "reading_depth": "DEEP"
+        },
+        {
+          "record_id": "WeChatRSS:synthetic-batch2-002",
+          "content_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "quick_insight": "SYNTHETIC 示例五：观察社区协作中的工具使用习惯与反馈循环。",
+          "priority": "SKIM",
+          "reason": "SYNTHETIC 属现象观察，缺少定量验证。",
+          "evidence_ids": ["p0004", "p0005"],
+          "boundary": "SYNTHETIC 合成测试夹具。",
+          "attention_value": "呈现社区工具采纳的典型场景。",
+          "editorial_priority": "MEDIUM",
+          "reading_depth": "QUICK"
+        },
+        {
+          "record_id": "WeChatRSS:synthetic-batch2-003",
+          "content_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+          "quick_insight": "SYNTHETIC 示例六：讨论不同定价策略如何筛选客户并影响资源分配。",
+          "priority": "READ",
+          "reason": "SYNTHETIC 给出可比较的定价逻辑。",
+          "evidence_ids": ["p0000", "p0006", "p0012", "p0018", "p0030", "p0041", "p0047"],
+          "boundary": "SYNTHETIC 合成测试夹具，故意超出 evidence_ids 上限以测试单条拒绝。",
+          "attention_value": "说明定价作为筛选机制的作用。",
+          "editorial_priority": "HIGH",
+          "reading_depth": "DEEP"
+        }
+      ]
+    },
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["results"],
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "record_id",
+              "content_sha256",
+              "quick_insight",
+              "priority",
+              "reason",
+              "evidence_ids",
+              "boundary",
+              "attention_value",
+              "editorial_priority",
+              "reading_depth"
+            ],
+            "properties": {
+              "record_id": {
+                "type": "string",
+                "enum": [
+                  "WeChatRSS:synthetic-batch2-001",
+                  "WeChatRSS:synthetic-batch2-002",
+                  "WeChatRSS:synthetic-batch2-003"
+                ]
+              },
+              "content_sha256": {
+                "type": "string",
+                "enum": [
+                  "4444444444444444444444444444444444444444444444444444444444444444",
+                  "5555555555555555555555555555555555555555555555555555555555555555",
+                  "6666666666666666666666666666666666666666666666666666666666666666"
+                ]
+              },
+              "quick_insight": {"type": "string", "maxLength": 220},
+              "priority": {"type": "string", "enum": ["READ", "SKIM", "SKIP", "UNKNOWN"]},
+              "reason": {"type": "string", "maxLength": 180},
+              "evidence_ids": {"type": "array", "items": {"type": "string"}, "maxItems": 6},
+              "boundary": {"type": "string", "maxLength": 300},
+              "attention_value": {"type": "string", "minLength": 1, "maxLength": 180},
+              "editorial_priority": {"type": "string", "enum": ["HIGH", "MEDIUM", "LOW"]},
+              "reading_depth": {"type": "string", "enum": ["QUICK", "DEEP", "TRANSCRIBE_FIRST"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

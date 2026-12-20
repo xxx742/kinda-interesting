@@ -1,0 +1,29 @@
+# Private sources, user state, model output and credentials
+private-data/
+**/runtime/
+**/.tools/
+**/.venv/
+**/.env
+**/.env.*
+!**/.env.example
+!**/*.env.example
+**/*credentials*
+**/*secrets*
+**/accounts.json
+**/reading-policy.json
+**/local-config.json
+# Dependencies, build and disposable artifacts
+**/node_modules/
+**/dist/
+**/__pycache__/
+**/.pytest_cache/
+**/*.py[cod]
+**/*.log
+**/*.tmp
+**/*.lock
+!web/package-lock.json
+**/.DS_Store
+**/test-results/
+**/playwright-report/
+**/rollback/
+**/exports/

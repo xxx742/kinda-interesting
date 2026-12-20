@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workspace review event v1",
+  "description": "Workspace owns immutable explicit actions. Insight identity is (item,candidate); current status and revision are derived by replay. Producer ContentItems cannot create user confirmation.",
+  "type": "object",
+  "required": [
+    "version",
+    "item",
+    "source_revision",
+    "source_title",
+    "candidate",
+    "action",
+    "text",
+    "at"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "item": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_title": {
+      "type": "string"
+    },
+    "candidate": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "action": {
+      "enum": [
+        "feedback",
+        "create",
+        "challenge",
+        "revise",
+        "confirm",
+        "reject",
+        "reopen"
+      ]
+    },
+    "text": {
+      "type": "string"
+    },
+    "at": {
+      "type": "string"
+    },
+    "source_candidate": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_content_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_snapshot": {
+      "type": "object"
+    }
+  }
+}

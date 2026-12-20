@@ -1,0 +1,5 @@
+/* Additions for the question → mechanism → source graph; everything else uses the existing Connections styles. */
+.relation-graph-legend .l-evl { border-top:1.3px solid var(--line); }
+.rg-edge.mg-weak .rg-line { opacity:.4; }
+.rg-box.question.mg-ctx rect { fill:var(--surface); stroke-opacity:.6; }
+.relation-graph-empty.mg-empty { padding:36px 24px; }
