@@ -2,37 +2,65 @@
 
 **值得留意，值得想深。** 一个在你自己 Mac 上运行的阅读与研究工作台。
 
-订阅博客、newsletter 和播客。点「更新今日」，它从新内容里挑出值得读的几篇，告诉你每篇讲了什么、能学到什么。想深读时，「读透」把 AI 对论证的拆解和原文证据并排放。读得越多，不同来源的观点会围绕问题连成一张「网」。
+它不只是阅读器。你订阅博客、newsletter 和播客，它每次更新先替你筛选，再从选中的内容里抽出「有意思的点」：一条能带到这篇之外去想的机制、反直觉条件或思维方式。然后它自己把来自不同来源、不同领域的点归到同一个因果结构下，长成一个个值得想的问题。这些问题连起来，就是「网」。你不用打标签，也不用整理笔记：读得越多，网自己长得越密。
 
 资料都在本机。生成内容用你自己的模型账号：ChatGPT 或 Antigravity 订阅，也可以用 DeepSeek 或 OpenAI 兼容 API。
 
 [English](#english) · [安装指南](INSTALL.md) · MIT License · v0.1 预览版
 
-![「今日」页：左侧精选列表，右侧打开一篇文章的 AI 速览、要点位置和为何推荐](docs/screenshots/01-today.jpg)
+![「今日」页：左侧精选列表和这次网长了什么，右侧一篇文章的速览、为何推荐和有意思在哪](docs/screenshots/01-today.jpg)
 
 ## 它做什么
 
-**今日：只看值得看的几篇。** 每次更新会先筛一遍订阅的新内容，再挑出少数精选，每篇写一段速览。想更新就点，没有次数限制，一般一天点一两次就够。
+### 一次「更新今日」里发生了什么
 
-**为何推荐：先知道值不值得读。** 每篇精选会写一句「能学到什么」，说的是能用到这篇之外的一条机制，不重复速览。你在设置里写过自己关心的问题的话，还会写明它推进或挑战了哪个问题。
+点一次「更新今日」，系统按顺序做五件事，全部自动完成：
 
-**转录：一集播客的全貌一眼看清。** 播客在你点「读透」时才在本机转录（whisper.cpp，可选安装）。转录页上方是整集时间轴，标出每个点和每条主线落在第几分钟，下面是说话人占比和旁注筛选；读透的解读贴在对应的转录段落旁边。（截图里的转录正文已打码。）
+1. **拉取新内容。** 文章取全文。播客只取节目简介，不下载音频，也不转录。
+2. **初筛。** 把新内容过一遍，分出值得细看的和可以略过的。
+3. **选推荐。** 从初筛通过的内容里排出少数精选，文章和播客同台竞争，播客有固定名额，同一个来源不会占满列表。每篇写一段「速览」和「为何推荐」：
+   - **能学到什么**：一条能用到这篇之外的机制，不复述速览；
+   - **推进或挑战的问题**：如果你在设置里写过关心的问题，会说明它推进或挑战了哪一个。
+   
+   播客的速览和推荐理由只依据节目简介，界面上会写明。
+4. **有意思在哪。** 对每篇精选抽出几个点，分成新机制、思维方式、反直觉条件、点子几类，每个点都附原文出处。另一次独立的模型调用再判一遍，只留下真正有意思的，太行业内、只有结论没有机制的点会被去掉。
+5. **挂到网上。** 新点先试着归入网里已有的问题，归不进去的留在「池」里。池里的点越积越多，一旦有至少 3 个点、来自至少 3 个来源、跨至少 2 个领域，讲的是同一个因果结构，系统就会让它们长成一个新问题，并起一个短名。每一条归属都要再经过一次独立核验，不成立的不挂。
+
+「今日」页顶部会写明这次网长了什么：长出几个新问题、几个点挂进已有问题、几个点留在池里。想更新就点，没有次数限制，一般一天一两次就够。
+
+### 读透：拆开论证，再接回网上
+
+速览之后想深读，点「读透」。读透按主线拆开作者的论证，每条主线都能跳回原文对应的位置。它还会回答网里相关的问题，给出可以照着判断的解法，把新的点挂进网。AI 的解读和作者原文分开标注。文章、播客和书的读透做法不同：
+
+- **文章**：直接读全文，每条主线标出依据的段落。
+- **播客**：先在你的 Mac 上用 whisper.cpp 把整集转成文字（可选安装，音频不上传），并分出说话人，再在转录稿上读透。每条主线写明是谁说的，可以跳到转录里的对应时间。只有你点了读透才会转录，更新今日从不转录。
+
+![读透一集播客：总论点、按说话人标注的主线与原文位置条](docs/screenshots/03-dutou.jpg)
+
+**转录页**把一集播客铺成一张图：上方是整集时间轴，标出每个点和每条主线落在第几分钟，下面是说话人占比，旁注可以按点、网、主线、解法筛选。读透的解读贴在对应的转录段落旁边。（截图里的转录正文已打码。）
 
 ![转录：整集时间轴、说话人占比与旁注](docs/screenshots/02-transcript.jpg)
 
-**读透：论证和证据放在一起。** 对一篇文章、一集播客（需要转录）或一本书，按主线拆开论证，每一条都能跳回原文对应的段落。AI 的解读和作者原文分开标注。
+### 书：先看骨架，再按章读透
 
-![读透一集播客](docs/screenshots/03-dutou.jpg)
-
-**书：先看结构，再决定读哪一章。** 导入 EPUB 或 PDF 后，可以先生成全书骨架：中心论点、核心问题、每章在论证里的角色。读透按章进行，每章开读前会写明大约要花多少 Token，读完的章节会在章节条上标出来。截图里是公版书《The Principles of Scientific Management》。
+导入 EPUB 或 PDF 后，先生成全书骨架：中心论点、核心问题、每章在论证里扮演什么角色、作者回应了哪些反对意见。然后挑一章读透。开读前会写明这一章大约要花多少 Token，读完的章节在章节条上标出来。书的读透和文章一样会回答网里的问题，把点挂进网。更新今日不会处理书。截图里是公版书《The Principles of Scientific Management》。
 
 ![书：全书骨架与按章读透](docs/screenshots/06-book.jpg)
 
-**网：来源之间连成问题。** 读透和精选里的要点会挂到跨来源的问题上。同一个问题下，可以看到不同来源怎样互相补充，或者给出不同的解释。网一开始是空的，要读上一段时间才会长出来。
+### 网：自己长出来的问题
+
+网里的每个问题都由一组具体案例撑起来：它们来自不同文章、播客和书，案例不同，因果结构相同。点开一个问题，可以看到：
+- 每个成员在这里是例证、限定条件还是反例；
+- 结果不同取决于什么条件；
+- 哪些来源已经读透、回答过这个问题。
+
+问题之间的联系画成「桥」。池里还没长成问题的点也能显示在外圈，鼠标移上去会连到它的来源。网一开始是空的，更新几次、读透几篇以后，问题会自己长出来。你需要做的只是读，以及删掉你觉得牵强的连接。
 
 ![网：问题、来源与桥](docs/screenshots/04-net.jpg)
 
-**资料库：所有来源都留得住、找得回。** 订阅进来的文章、播客和你导入的书都在这里，可以按来源、日期和类型筛选，也能看出每篇在网里的位置：挂在问题上、只在池里，还是还没进网。
+### 资料库：所有来源都留得住、找得回
+
+订阅进来的文章、播客和你导入的书都在这里，可以按来源、日期和类型筛选、搜索。每篇都标出它在网里的位置：挂在哪些问题上、只在池里，还是还没进网。不在今天精选里的旧内容，从资料库打开。
 
 ![资料库：来源筛选与每篇在网里的位置](docs/screenshots/05-library.jpg)
 
@@ -114,7 +142,9 @@ cd kinda-interesting
 
 **Kinda Interesting** (有点意思) is a self-hosted reading and research desk for macOS.
 
-Subscribe to blogs, newsletters and podcasts. Press **Update** and it picks the few new pieces worth your time. For each pick it writes a short brief and one transferable takeaway. For a deeper read, **Read through** lays the AI's reconstruction of the argument next to the source passages. Over time, points from different sources attach to shared questions in a **net**, so you can see where sources agree, extend each other, or disagree.
+Subscribe to blogs, newsletters and podcasts. Each **Update** screens the new items, picks a few (articles from full text, podcasts from show notes only), writes a brief and one transferable takeaway for each, and extracts the "interesting points": mechanisms, counter-intuitive conditions and ways of thinking that travel beyond the piece. A separate model call checks every point. The system then files each point under an existing question or keeps it in a pool. When at least three points from three sources and two domains share one causal structure, they grow into a new question by themselves. These questions form the **net**. You never tag anything.
+
+**Read through** goes deeper on demand. For articles it reconstructs the argument from the full text. For podcasts it first transcribes the episode locally with whisper.cpp and attributes each line of argument to a speaker. For books it builds a whole-book skeleton first, then reads one chapter at a time. Every read-through answers related questions in the net and adds its points to it.
 
 - **Local first.** Your library, reading history and API keys stay in `private-data/` on your Mac. The server listens on 127.0.0.1 only. There is no account and no telemetry.
 - **Your own model.** It runs on the Codex bundled with the ChatGPT app or on Antigravity, using your own subscription, or on DeepSeek or any OpenAI-compatible API. A first Update on a fresh install with the sample sources used about 60k tokens. A daily token cap (default 150k) stops runs past the limit.
