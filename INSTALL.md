@@ -23,7 +23,7 @@ git clone https://github.com/xxx742/kinda-interesting.git
 cd kinda-interesting
 ./install.sh   # 创建虚拟环境、安装依赖、构建前端并初始化空数据目录
 ./doctor.sh    # 检查环境与可选工具（只读，不修改任何文件）
-./start.sh     # 启动本地服务（默认端口 4381；可用 PORT=8080 ./start.sh 指定端口）
+./start.sh     # 启动本地服务（默认端口 4381；被占用时会提示，可用 PORT=8080 ./start.sh 换端口）
 ```
 
 启动后在浏览器打开 **http://127.0.0.1:4381**，第一次会出现四步向导：

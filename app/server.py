@@ -1443,6 +1443,14 @@ def make_server(root,port=4381):
     store._mirror_recovery=library_storage.Recovery(store.root)
     if library_storage.backend(store.root)=='sqlite':store._database_status()
     return server
+def port_busy_message(port, timeout=2):
+    """Plain message for a taken port (12-20 user): say whether Kinda Interesting already answers there, otherwise how to pick another port."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f'http://127.0.0.1:{port}/', timeout=timeout) as r: ours='<title>有点意思' in r.read(4096).decode('utf-8','replace')
+    except Exception: ours=False
+    if ours: return f'有点意思已经在运行，直接打开 http://127.0.0.1:{port} 即可。'
+    return f'端口 {port} 已被其他程序占用。换个端口启动，例如：\n  PORT=8080 ./start.sh\n然后打开 http://127.0.0.1:8080'
 if __name__=='__main__':
     startup_started=time.perf_counter()
     if runtime_mode.reading_enabled():
@@ -1451,7 +1459,11 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('--data-root',default=str(DATA_ROOT)); ap.add_argument('--port',type=int,default=4381); args=ap.parse_args()
     approved=DATA_ROOT.resolve()
     if Path(args.data_root).resolve()!=approved: ap.error('--data-root must be this installation’s private-data directory')
-    s=make_server(args.data_root,args.port); print(f'有点意思 http://127.0.0.1:{s.server_port} · initialization {(time.perf_counter()-startup_started)*1000:.1f}ms',flush=True)
+    try: s=make_server(args.data_root,args.port)
+    except OSError as ex:
+        if ex.errno!=errno.EADDRINUSE: raise
+        print(port_busy_message(args.port),flush=True); raise SystemExit(1)
+    print(f'有点意思 http://127.0.0.1:{s.server_port} · initialization {(time.perf_counter()-startup_started)*1000:.1f}ms',flush=True)
     try:s.serve_forever()
     except KeyboardInterrupt:pass
     finally:s.server_close(); s.store.close()
